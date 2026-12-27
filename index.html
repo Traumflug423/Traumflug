@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traumflug | 상명대학교 천문 동아리</title>
+<meta name="description" content="상명대학교 서울캠퍼스 천문 동아리 Traumflug. 옥상 관측, 천문대 탐방, 세미나를 운영합니다.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<!-- 링크 미리보기(카카오톡, 인스타그램 DM, 메일 등에 주소를 붙였을 때 뜨는 카드)
+     GitHub Pages로 옮긴 뒤 할 일: og:image의 주소를 전체 주소로 바꾸고, 아래 og:url 줄의 주석을 풀어 주소를 넣습니다.
+     예) https://계정이름.github.io/저장소이름/img/og-image.jpg
+     <meta property="og:url" content="https://계정이름.github.io/저장소이름/"> -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Traumflug">
+<meta property="og:title" content="Traumflug | 상명대학교 천문 동아리">
+<meta property="og:description" content="서울 도심에서 밤하늘을 관측합니다. 옥상 관측, 천문대 탐방, 세미나를 운영합니다.">
+<meta property="og:image" content="img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Traumflug 로고와 상명대학교 천문 동아리 문구">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.3.1/600-italic.css">
+<style>
+/* VOICE  occasion: 중앙동아리 심사용 홍보 사이트, 차분하고 낭만적인 밤의 분위기
+   IDEA   관측의 순서 그대로: 도시의 밤 → 망원경 앞의 사람들 → 접안렌즈 속 하늘 → 별자리
+   PICTURE 화면에 고정된 세 장의 실제 관측 사진이 스크롤로 바뀌고, 마지막에 접안렌즈 원이 열린다
+   COLOUR  밤하늘 남색 바탕, 흰 글자, 수소 알파선 붉은색 한 점
+   TYPE    Pretendard 하나로 통일(워드마크·라벨·숫자·본문)
+   LAYOUT  데스크톱: 렌즈 왼쪽, 이름 오른쪽 / 휴대폰: 렌즈 위, 이름 아래 */
+:root{color-scheme:dark;--bg:#000000;--bg2:#0d0d0d;--ink:#f2f2f2;--mute:#a8a8a8;--line:rgba(242,242,242,.22);--ha:#e8352c;--a:0;--b:0;--c:0;--d:0;--e:0;--p:0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all}
+img{max-width:100%;display:block}
+a{color:inherit}
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,16px);background:linear-gradient(180deg,rgba(6,10,23,.7),rgba(6,10,23,0))}
+.mark{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:700;font-size:18px;letter-spacing:.02em;text-decoration:none}
+.nav nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav nav a{font-size:14px;text-decoration:none;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;color:var(--mute)}
+.nav nav a:hover,.nav nav a:focus-visible{color:var(--ink);background:rgba(242,242,242,.1)}
+.hero{position:relative;height:340vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.layer{position:absolute;inset:0;margin:0;overflow:hidden}
+.layer img{width:100%;height:100%;object-fit:cover}
+.l1{opacity:calc(1 - var(--b));transform:scale(calc(1.12 - .12 * var(--a)))}
+.l1 img{object-position:50% 60%;animation:drift 26s ease-in-out infinite alternate}
+.l2{opacity:var(--b);transform:scale(calc(1 + .35 * var(--c)));transform-origin:54% 52%}
+.l2 img{object-position:50% 55%}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,23,.5) 0%,rgba(6,10,23,0) 28%,rgba(6,10,23,0) 48%,rgba(6,10,23,.9) 100%)}
+.night{position:absolute;inset:0;background:var(--bg);opacity:calc(var(--c) * .96)}
+.scope{position:absolute;--R:min(64vh,44vw);width:var(--R);height:var(--R);left:30%;top:50%;translate:-50% -50%}
+.lens{position:absolute;inset:0;border-radius:50%;overflow:hidden;clip-path:circle(calc(var(--d) * 50%) at 50% 50%)}
+.sky{position:absolute;inset:-8%;animation:turn 240s linear infinite}
+.sky img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1 + .25 * var(--d) + .2 * var(--e)));transform-origin:50% 45%}
+.lens::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 calc(var(--R) * .18) calc(var(--R) * .06) #000}
+.ring{position:absolute;inset:-14px;border-radius:50%;border:1px solid var(--line);opacity:var(--d);transform:scale(calc(.85 + .15 * var(--d)))}
+.ring::before{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid rgba(242,242,242,.5)}
+.credit{position:absolute;z-index:3;left:50%;top:calc(100% + 26px);translate:-50% 0;width:max-content;max-width:92vw;margin:0;font-size:12px;line-height:1.4;color:var(--mute);text-align:center;opacity:var(--d)}
+.credit a{color:var(--mute);text-decoration:underline;text-decoration-color:rgba(170,179,199,.4);text-underline-offset:2px}
+.credit a:hover{color:var(--ink)}
+.tick{position:absolute;left:50%;top:-14px;width:1px;height:12px;background:var(--ha)}
+.copy{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(64px,12vh,120px);max-width:760px}
+.copy h1,.copy h2{margin:0 0 14px;font-weight:700;line-height:1.14;letter-spacing:-.02em;font-size:clamp(28px,5vw,58px);text-wrap:balance}
+.ln{text-wrap:balance}
+.copy p{margin:0;color:var(--mute);font-size:clamp(16px,1.5vw,18px);max-width:32em}
+.ln{display:block;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.ln:nth-child(2){animation-delay:.18s}
+.c1 p{animation:rise 1.1s .4s cubic-bezier(.2,.7,.2,1) both}
+.c1,.c2{pointer-events:none}
+.c1{opacity:calc(1 - var(--b) * 3);transform:translateY(calc(var(--b) * -40px))}
+.c2{opacity:calc(var(--b) * 2.2 - 1.2 - var(--c) * 2.2);transform:translateY(calc((1 - var(--b)) * 40px))}
+.c3{left:auto;right:max(5vw,16px);bottom:auto;top:50%;width:min(40vw,520px);translate:0 -50%;opacity:var(--e);transform:translateY(calc((1 - var(--e)) * 30px));pointer-events:none}
+.c3.on{pointer-events:auto}
+.c3 .club{font-size:15px;color:var(--mute);margin-bottom:8px}
+.c3 h2{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:clamp(34px,4.6vw,64px);letter-spacing:0;margin-bottom:12px}
+.c3 ul{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.c3 li{border-top:1px solid var(--line);padding-top:8px;font-size:15px}
+.c3 li b{display:block;font-weight:500}
+.c3 li span{color:var(--mute);font-size:13px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:15px;font-weight:500;transition:background .2s,border-color .2s}
+.btn:hover,.btn:focus-visible{background:rgba(242,242,242,.1);border-color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.solid:hover,.btn.solid:focus-visible{background:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+.hud{position:absolute;right:max(5vw,16px);top:84px;width:min(320px,34vw);display:grid;gap:10px;opacity:.9}
+.hrow{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--mute)}
+.hrow .r{text-align:right}
+.bar{height:2px;width:100%;background:var(--line);position:relative}
+.bar i{position:absolute;left:0;top:0;height:2px;width:calc(var(--p) * 100%);background:var(--ha)}
+.bar i::after{content:"";position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--ha)}
+.hud b{display:block;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;margin:0;font-size:13px;color:var(--mute);opacity:calc(1 - var(--a) * 3);text-align:center}
+.cue::after{content:"";display:block;width:1px;height:28px;margin:8px auto 0;background:var(--ink);transform-origin:top;animation:drop 1.8s ease-in-out infinite}
+
+.close{--gh:clamp(200px,40vw,560px);position:relative;overflow:hidden;background:var(--bg)}
+.close .fig{position:absolute;inset:0}
+.close .fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.close .twk i{position:absolute;width:2px;height:2px;margin:-1px 0 0 -1px;border-radius:50%;background:#dfe6f7;box-shadow:0 0 6px 1px rgba(200,215,250,.55)}
+.close .twk .pol{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,196,.30),rgba(255,170,150,.08) 38%,rgba(255,170,150,0) 68%)}
+.close .ground{position:absolute;left:0;right:0;bottom:0;height:var(--gh);pointer-events:none}
+.close .ground::before{content:"";position:absolute;left:0;right:0;bottom:30%;height:45%;background:radial-gradient(60% 70% at 55% 100%,rgba(70,90,150,.22),rgba(70,90,150,0) 70%)}
+.close .ground img{position:relative;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.close .inner{position:relative;max-width:1240px;margin:0 auto;padding:clamp(80px,11vw,150px) max(5vw,16px) calc(var(--gh) * .98 + 8px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.close h3{margin:0 0 16px;font-size:clamp(30px,4vw,52px);line-height:1.12;letter-spacing:-.02em}
+.close p{margin:0;color:var(--mute);font-size:17px;max-width:30em}
+.close .rec-eye{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:700;font-size:15px;color:var(--ha);margin:0 0 18px}
+.foot a{color:inherit;text-underline-offset:2px}
+.foot{position:relative;padding:22px max(5vw,16px) 36px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.tw{animation:tw var(--t,4s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.08) translate(-1%,-1%)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+@keyframes drop{0%{transform:translateY(0) scaleY(0)}50%{transform:translateY(0) scaleY(1)}100%{transform:translateY(28px) scaleY(0)}}
+@media(max-width:820px){
+.nav nav a{padding:10px 8px;font-size:13px}
+.pin{--Rm:min(64vw,34svh)}
+.scope{--R:var(--Rm);left:50%;top:26%}
+.credit{top:calc(100% + 16px);max-width:88vw}
+.c3{left:max(5vw,16px);right:max(5vw,16px);top:calc(26svh + var(--Rm) / 2 + 66px);bottom:auto;width:auto;translate:none}
+.c3 ul{margin-top:12px}
+.links{margin-top:14px}
+.hud{display:none}
+.close{--gh:clamp(170px,48vw,380px)}
+.close .inner{grid-template-columns:minmax(0,1fr);padding-top:250px;padding-bottom:calc(var(--gh) * .98 + 12px)}
+}
+@media(max-width:820px) and (max-height:760px){.c3 ul{display:none}}
+@media(max-width:820px) and (max-height:700px){.pin{--Rm:min(58vw,29svh)}.scope{top:29%}.c3{top:calc(29svh + var(--Rm) / 2 + 62px)}}
+@media(prefers-reduced-motion:reduce){
+.l1,.l2,.c1,.c2,.c3,.ring,.sky img{transform:none!important}
+.l1 img,.sky,.ln,.c1 p,.cue::after,.tw{animation:none}
+}
+.nav .sec{display:flex;gap:2px;margin-right:auto;margin-left:28px}
+.sec a{color:var(--mute)}
+.band{padding:clamp(72px,9vw,128px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.head h2{margin:0;font-size:clamp(30px,4vw,48px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.head p{margin:0;color:var(--mute);font-size:17px;max-width:34em}
+.about{background:var(--bg)}
+.cards{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:20px}
+.card{position:relative;margin:0;border-radius:18px;overflow:hidden;background:var(--bg2);border:1px solid rgba(242,242,242,.1);display:flex;flex-direction:column}
+.card:first-child{grid-row:span 2}
+.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000}
+.card:first-child .ph{aspect-ratio:auto;flex:1;min-height:320px}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.04)}
+.card figcaption{padding:18px 20px 22px}
+.card .k{display:block;font-size:13px;color:var(--ha);font-weight:500;margin-bottom:6px}
+.card h3{margin:0 0 6px;font-size:21px;line-height:1.25;letter-spacing:-.01em}
+.card:first-child h3{font-size:clamp(22px,2.4vw,28px)}
+.card .m{margin:0 0 10px;font-size:13px;color:var(--mute)}
+.card p.t{margin:0;font-size:15px;line-height:1.65;color:#cfcfcf}
+.cal{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calbox{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.cbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.cbar h3{margin:0;font-size:24px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.cbar div{display:flex;gap:8px}
+.nb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center}
+.nb:hover:not(:disabled),.nb:focus-visible{border-color:var(--ink);background:rgba(242,242,242,.08)}
+.nb:disabled{opacity:.3;cursor:default}
+.wk,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wk span{font-size:13px;color:var(--mute);text-align:center;padding-bottom:6px}
+.wk span:first-child{color:#e8352c}
+.day{position:relative;min-width:0;overflow:hidden;min-height:84px;border-radius:12px;padding:8px;background:rgba(242,242,242,.03);border:1px solid transparent;display:flex;flex-direction:column;align-items:flex-start;gap:4px;color:var(--ink);font:inherit;text-align:left}
+.day.pad{background:transparent}
+.day .n{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.day svg{width:20px;height:20px;margin-top:auto}
+.day.ev{background:rgba(232,53,44,.1);border-color:rgba(232,53,44,.45);cursor:pointer}
+.day.ev .n{color:var(--ink);font-weight:500}
+.day.ev .lb{align-self:stretch;min-width:0;max-width:100%;font-size:12px;line-height:1.3;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;overflow-wrap:anywhere}
+.day.ev:hover,.day.ev:focus-visible{border-color:var(--ha);outline:none}
+.day.on{background:rgba(232,53,44,.22);border-color:var(--ha)}
+.note{margin:12px 0 0;font-size:13px;color:var(--mute)}
+.detail{position:sticky;top:88px;border-radius:18px;overflow:hidden;background:var(--bg);border:1px solid rgba(242,242,242,.12)}
+.detail .ph{aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,#18213d,#070b17);position:relative;overflow:hidden}
+.detail .ph img{width:100%;height:100%;object-fit:cover}
+.detail .ph svg{position:absolute;left:50%;top:50%;width:96px;height:96px;translate:-50% -50%}
+.detail .tx{padding:18px 20px 22px}
+.detail .k{font-size:13px;color:var(--ha);font-weight:500}
+.detail h4{margin:4px 0 6px;font-size:22px;line-height:1.25}
+.detail .m{margin:0 0 10px;font-size:13px;color:var(--mute)}
+.detail p.t{margin:0;font-size:15px;color:#cfcfcf}
+.detail .empty{padding:28px 20px;color:var(--mute)}
+.plist{display:none}
+.orbit{position:relative;overflow:hidden}
+.ow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);grid-template-rows:auto auto;gap:56px 64px;align-items:center}
+.ow>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.node{position:relative;padding:20px 22px;border-radius:16px;background:rgba(10,16,36,.72);border:1px solid rgba(242,242,242,.1)}
+.node h3{margin:0 0 10px;font-size:20px}
+.node ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.node li{font-size:15px;color:#cfcfcf;padding-left:14px;position:relative}
+.node li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--mute)}
+.nA{grid-column:1;grid-row:1}.nB{grid-column:3;grid-row:1}.nC{grid-column:1;grid-row:2}.nD{grid-column:3;grid-row:2}
+.core{grid-column:2;grid-row:1/span 2;text-align:center;padding:24px 8px}
+.core b{display:block;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:clamp(20px,2.2vw,28px);margin-top:18px}
+.core span{font-size:14px;color:var(--mute)}
+.star{position:absolute;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,#cfdcff 34%,rgba(150,175,255,.35) 58%,rgba(150,175,255,0) 72%);translate:-50% -50%}
+.star::after{content:"";position:absolute;left:50%;top:50%;width:90px;height:90px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(190,210,255,.45) 0,rgba(150,175,255,.18) 30%,rgba(120,150,255,.06) 52%,rgba(120,150,255,0) 70%);animation:glow 4.5s ease-in-out infinite}
+.nA .star,.nC .star{left:100%;top:50%}
+.nB .star,.nD .star{left:0;top:50%}
+.nB .star::after{animation-delay:-1.2s}.nC .star::after{animation-delay:-2.4s}.nD .star::after{animation-delay:-3.3s}
+.core .star{position:relative;display:block;margin:0 auto;left:auto;top:auto;translate:none;width:22px;height:22px}
+.core .star::after{width:150px;height:150px}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+.docs{background:var(--bg2);border-top:1px solid var(--line)}
+
+.fee{font-size:clamp(34px,4vw,46px);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0 0 4px;white-space:nowrap}
+.fee small{font-size:16px;font-weight:400;color:var(--mute);margin-left:6px}
+
+.print-only{display:none}
+@supports (animation-timeline:view()){
+@media(prefers-reduced-motion:no-preference){
+.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+@keyframes rv{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+}}
+@media(max-width:980px){
+.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.card:first-child{grid-column:1/-1;grid-row:auto}
+.card:first-child .ph{aspect-ratio:16/9;flex:none;min-height:0}
+
+}
+@media(max-width:820px){
+.nav .sec{display:none}
+.head{grid-template-columns:minmax(0,1fr)}
+.calbox{grid-template-columns:minmax(0,1fr)}
+.detail{position:relative;top:auto}
+.ow{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:22px;padding-left:34px}
+.nA,.nB,.nC,.nD,.core{grid-column:1;grid-row:auto}
+.core{order:-1;text-align:left;padding:6px 0 10px;position:relative}
+.core .star{margin:0;position:absolute;left:-34px;top:12px;translate:-50% 0}
+.core b{margin-top:0}
+.nA .star,.nB .star,.nC .star,.nD .star{left:-34px;top:30px}
+}
+@media(max-width:600px){
+.cards{grid-template-columns:minmax(0,1fr)}
+
+.day{min-height:56px;padding:6px;border-radius:9px}
+.day .lb{display:none!important}
+.day svg{width:16px;height:16px}
+.wk,.grid{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){.star::after,.card .ph img{animation:none;transition:none}}
+.about{background:#fff;color:#0a0a0a}
+.about .head p{color:#5c5c5c}
+.about .card{background:#f2f2f2;border-color:#e2e2e2}
+.about .card h3{color:#0a0a0a}.about .card .m{color:#6b6b6b}.about .card p.t{color:#333333}.about .card .k{color:#cc2a22}
+.docs{background:#f2f2f2;color:#0a0a0a;border-color:#e2e2e2}
+.docs .head p{color:#5c5c5c}
+
+.docs .fee small{color:#6b6b6b}
+.nav{transition:background .3s}
+.nav.solid{background:rgba(6,10,23,.9)}
+.mn{display:block;border-radius:50%;background-image:url(img/moons.webp);background-repeat:no-repeat;background-color:#000}
+.day .mn{margin-top:auto}
+.detail .ph .mn{position:absolute;left:50%;top:50%;translate:-50% -50%;box-shadow:0 0 40px rgba(200,210,235,.12)}
+.mcredit{margin-top:4px}.mcredit a{color:var(--mute);text-decoration:underline;text-underline-offset:2px}.mcredit a:hover{color:var(--ink)}
+@media(max-width:600px){.day .mn{transform:scale(.75);transform-origin:left bottom}}
+.refs{background:#fff;color:#0a0a0a}
+.refs .head p{color:#5c5c5c}
+.rlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;border-top:1px solid #e2e2e2}
+.rlist li{border-bottom:1px solid #e2e2e2}
+.rlist a{display:flex;flex-direction:column;gap:2px;padding:16px 4px 18px;text-decoration:none;min-height:44px}
+.rlist a b{font-size:18px;font-weight:700}
+.rlist a b,.rlist a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rlist a span{font-size:14px;color:#5c5c5c}
+.rlist a:hover b,.rlist a:focus-visible b{color:#cc2a22}
+
+@media(max-width:980px){.rlist a span{display:none}.rlist a b{font-size:16px}.rlist a{padding:14px 2px 15px}}
+@media(max-width:760px){.rlist{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* ===== V2: 항공우주 기업형 리포트 스타일 =====
+   검정·흰색 중심, 각진 모서리, 1px 선, 대문자 영문 라벨, 큰 숫자 */
+:root{--bg:#000;--bg2:#0a0a0b;--ink:#f5f5f5;--mute:#9c9c9c;--line:rgba(255,255,255,.16);--ha:#e8352c;--lat:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--num:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.005em}
+.eye{display:block;margin:0 0 14px;font:600 12px/1.2 var(--lat);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+/* nav */
+.nav{background:linear-gradient(180deg,rgba(0,0,0,.65),rgba(0,0,0,0))}
+.nav.solid{background:#000;border-bottom:1px solid var(--line)}
+.mark{font:700 17px/1 var(--lat);letter-spacing:.32em}
+.nav nav a{border-radius:0;font-size:13px;letter-spacing:.04em;color:#cfcfcf}
+.nav nav a:hover,.nav nav a:focus-visible{background:none;color:#fff;box-shadow:inset 0 -1px 0 #fff}
+/* hero */
+.scrim{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.92) 100%)}
+.night{background:#000}
+.copy h1,.copy h2{font-weight:700;letter-spacing:-.03em;line-height:1.08}
+.copy p{color:#c4c4c4}
+.copy .eye{color:#d8d8d8;text-wrap:wrap;margin-bottom:18px}
+.c3 h2{font:700 clamp(34px,4.4vw,60px)/1 var(--lat);letter-spacing:.22em;text-transform:uppercase}
+.c3 li{border-top:1px solid var(--line)}
+.c3 li b{font-weight:600}
+.hud{gap:8px}
+.hrow{font:600 11px/1.4 var(--lat);letter-spacing:.16em;color:#a8a8a8}
+.hud{width:min(360px,36vw)}
+.hud b{font:500 20px/1.2 var(--num);letter-spacing:.02em;color:#fff;margin-top:2px}
+.bar,.bar i{height:1px}
+.bar i::after{border-radius:0;width:2px;height:9px;right:-1px;top:-4px}
+.cue{font:600 11px/1 var(--lat);letter-spacing:.3em}
+.ring{border-color:rgba(255,255,255,.25)}
+.ring::before{border-width:1px;border-color:rgba(255,255,255,.45)}
+/* buttons */
+.btn{border-radius:0;min-height:46px;padding:12px 24px;font:600 13px/1 var(--lat);letter-spacing:.12em;border:1px solid rgba(255,255,255,.7)}
+.btn svg{display:none}
+.btn:hover,.btn:focus-visible{background:#fff;color:#000;border-color:#fff}
+.btn.solid{background:#fff;color:#000;border-color:#fff}
+.btn.solid:hover,.btn.solid:focus-visible{background:transparent;color:#fff}
+/* section heads */
+.band{padding:clamp(80px,10vw,140px) max(5vw,16px)}
+.head{align-items:end;border-bottom:1px solid var(--line);padding-bottom:28px}
+.head h2{font-size:clamp(32px,4.2vw,56px);letter-spacing:-.035em;line-height:1.05;font-weight:700}
+.head p{font-size:16px;line-height:1.7}
+/* about: light */
+.about{background:#fff;color:#0a0a0a}
+.about .head{border-color:#d9d9d9}
+.about .eye{color:#6b6b6b}
+.about .head p{color:#4d4d4d}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 clamp(40px,5vw,64px);border-bottom:1px solid #d9d9d9}
+.stats div{padding:6px 0 26px;border-left:1px solid #d9d9d9;padding-left:20px}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats dt{font:600 11px/1 var(--lat);letter-spacing:.18em;color:#6b6b6b;margin-bottom:14px}
+.stats dd{margin:0;font:500 clamp(52px,7vw,96px)/.9 var(--num);letter-spacing:-.01em;color:#0a0a0a}
+.stats dd span{display:block;margin-top:10px;font:400 14px/1.4 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:0;color:#4d4d4d}
+.cards{gap:1px;background:#d9d9d9;border:1px solid #d9d9d9}
+.card,.about .card{border-radius:0;border:0;background:#fff}
+.card:hover .ph img{transform:none}
+.card .ph{background:#111}
+.card figcaption{padding:20px 22px 26px}
+.card .k,.about .card .k{font:600 11px/1.2 var(--lat);letter-spacing:.16em;color:#0a0a0a;margin-bottom:12px}
+.card .k::before{content:"";display:inline-block;width:8px;height:8px;background:var(--ha);margin-right:8px;vertical-align:0}
+.card h3,.about .card h3{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.card:first-child h3{font-size:clamp(22px,2.2vw,28px)}
+.about .card .m{color:#6b6b6b;font-variant-numeric:tabular-nums}
+.about .card p.t{color:#333}
+/* calendar */
+.cal{background:#000;border:0}
+.cbar h3{font:500 30px/1 var(--num);letter-spacing:.02em}
+.nb{border-radius:0;border-color:var(--line)}
+.nb:hover:not(:disabled),.nb:focus-visible{background:#fff;color:#000;border-color:#fff}
+.wk span{font:600 11px/1 var(--lat);letter-spacing:.14em;padding-bottom:10px}
+.wk span:first-child{color:var(--ha)}
+.wk,.grid{gap:0}
+.grid{border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.day{border-radius:0;background:transparent;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:92px}
+.day.pad{background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 1px,transparent 1px 7px)}
+.day .n{font:500 15px/1 var(--num);color:#8a8a8a}
+.day.ev{background:transparent;box-shadow:inset 0 2px 0 var(--ha)}
+.day.ev .n{color:#fff;font-weight:600}
+.day.ev:hover,.day.ev:focus-visible{background:rgba(255,255,255,.06);outline:none}
+.day.on{background:#fff;box-shadow:inset 0 2px 0 var(--ha)}
+.day.on .n,.day.on .lb{color:#000}
+.note{font:500 12px/1.5 var(--lat);letter-spacing:.06em}
+.detail{border-radius:0;border:1px solid var(--line);background:#000}
+.detail .ph{background:#050505}
+.detail .k{font:600 11px/1.2 var(--lat);letter-spacing:.16em;color:var(--ha)}
+.detail h4{font-size:22px;letter-spacing:-.02em;margin-top:10px}
+.detail .m{font-variant-numeric:tabular-nums}
+.detail p.t{color:#c9c9c9}
+.detail .ph .mn{box-shadow:none}
+/* orbit / network */
+.orbit{background:#0a0a0b}
+.node{border-radius:0;background:#000;border:1px solid var(--line);border-top:2px solid #fff}
+.node h3{display:flex;justify-content:space-between;align-items:baseline;font-size:18px}
+
+.node li{color:#bdbdbd}
+.node li::before{border-radius:0;width:4px;height:4px;background:var(--ha)}
+.star{width:8px;height:8px;border-radius:0;background:#fff}
+.star::after{display:none}
+.core .star{width:12px;height:12px;background:var(--ha)}
+.core b{font:700 clamp(18px,2vw,24px)/1 var(--lat);letter-spacing:.3em}
+/* docs: light */
+.docs{background:#f2f2f2;color:#0a0a0a;border:0}
+.docs .head{border-color:#cfcfcf}
+.docs .eye{color:#6b6b6b}
+.docs .head p{color:#4d4d4d}
+
+.fee{font:500 clamp(48px,5vw,64px)/1 var(--num);letter-spacing:0}
+.fee small{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+/* refs */
+.refs{background:#fff}
+.refs .head{border-color:#d9d9d9}
+.refs .eye{color:#6b6b6b}
+.rlist{border-top:0}
+.rlist li{border-color:#e3e3e3}
+.rlist a b{font-size:17px;letter-spacing:-.01em}
+.rlist a b::after{content:" ↗";font-weight:400;color:#9a9a9a}
+.rlist a:hover b,.rlist a:focus-visible b{color:var(--ha)}
+/* closing */
+.close{background:#000}
+.close .ground::before{display:none}
+.close h3{font-size:clamp(34px,4.6vw,60px);letter-spacing:-.035em;line-height:1.05}
+.close .rec-eye{font:600 12px/1.2 var(--lat);letter-spacing:.2em;color:var(--ha);background:none}
+.foot{background:#000;font:500 12px/1.6 var(--lat);letter-spacing:.04em;color:#8a8a8a}
+@media(max-width:820px){
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats div:nth-child(3){border-left:0;padding-left:0}
+.stats div{padding-bottom:20px}
+.day{min-height:64px}
+}
+@media(max-width:600px){.day{min-height:52px;border-radius:0}}
+
+/* 지구 실루엣: 활동 달력(아래에서 떠오르는 지평선), 교류 네트워크(오른쪽 위에 걸친 행성) */
+.cal,.orbit{position:relative;overflow:hidden;isolation:isolate}
+.cal>.wrap,.orbit>.wrap{position:relative;z-index:1}
+.cal::before,.orbit::before{content:"";position:absolute;z-index:0;border-radius:50%;pointer-events:none;
+background:radial-gradient(circle at 50% 0%,#0d1422 0%,#07090f 38%,#030406 70%);
+box-shadow:0 0 0 1px rgba(150,190,255,.55),0 0 18px 2px rgba(90,150,255,.35),0 0 90px 18px rgba(50,110,240,.16),inset 0 10px 40px rgba(110,160,255,.18)}
+.cal::before{content:"";position:absolute;z-index:0;inset:0;height:auto;pointer-events:none;border-radius:0;box-shadow:none;
+background:radial-gradient(60% 40% at 60% 100%,rgba(90,130,210,.45),transparent 75%),linear-gradient(180deg,#000 0,#000 calc(100% - clamp(560px,62vw,880px)),#0e1729 calc(100% - clamp(320px,36vw,500px)),#24365c 100%)}
+.cal::after{content:"";position:absolute;z-index:0;left:0;right:0;bottom:0;height:clamp(240px,34vw,500px);pointer-events:none;
+background:url(img/campus.webp) center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)}
+.orbit::before{width:clamp(700px,64vw,1000px);aspect-ratio:1;right:calc(clamp(700px,64vw,1000px) * -.66);top:26%}
+.cal{padding-bottom:clamp(200px,22vw,320px)}
+.cal .day:not(.pad){background:#000}
+.cal .day.on{background:#fff}
+/* 시험 기간 구름: 달력 칸 뒤에 구름 두 겹을 깔아 두고, 시험 기간 칸만 바탕을 비워 구름이 비쳐 보이게 합니다.
+   시험 주(f2)는 구름이 그대로, 시험 전 주(f1)는 반투명 검정에 가려 옅게 보입니다. 구름은 움직이지 않는 정지 그림입니다 */
+.day .n,.day .lb{position:relative;z-index:2}
+.day.fog{cursor:pointer}
+.grid{position:relative;isolation:isolate;overflow:hidden}
+.grid.foggy::before,.grid.foggy::after{content:"";position:absolute;top:0;bottom:0;left:0;width:200%;z-index:-1;pointer-events:none;background:url(img/clouds.webp) repeat 0 0/50% auto}
+.grid.foggy::before{opacity:.55}
+.grid.foggy::after{top:-37%;opacity:.4;background-position:45% 0}
+.cal .day.pad{background-color:#000}
+.cal .day.fog.f2:not(.on){background:rgba(16,19,27,.3)}
+.cal .day.fog.f1:not(.on){background:rgba(0,0,0,.58)}
+.day.fog .mn{opacity:.55}
+.day.fog.f2 .mn{opacity:.3}
+.day.fog .n{color:#dfe3ea;text-shadow:0 0 6px #000,0 0 2px #000}
+.day.fog .lb{align-self:stretch;min-width:0;font-size:12px;line-height:1.3;color:#c3c8d2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal .day.fog:not(.on):hover,.cal .day.fog:not(.on):focus-visible{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);outline:none}
+.day.fog.on .lb,.day.fog.on .n{color:#000;text-shadow:none}
+.day.fog.on .mn{opacity:.85}
+.detail .fogph{background:radial-gradient(circle at 50% 46%,#151b2c,#05070c 72%)}
+.detail .fogph .mn{mix-blend-mode:screen;box-shadow:none;filter:blur(.6px) brightness(.85)}
+.detail .fogph.f2 .mn{filter:blur(1.6px) brightness(.6)}
+.detail .fogph.f2::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 46%,rgba(150,160,178,.2),rgba(110,118,134,.16) 60%,rgba(60,66,80,.1))}
+.detail .fogph .fl{--s:1.9;position:absolute;left:0;top:-8%;bottom:-8%;width:calc(var(--s)*200%);z-index:1;pointer-events:none;background:url(img/clouds.webp) repeat;background-size:50% auto;background-position:0 20%}
+.detail .fogph .l1{opacity:.5}
+.detail .fogph .l2{--s:1.5;opacity:.6;background-position:0 55%;filter:blur(1.5px)}
+.detail .fogph .l3{--s:2.4;opacity:.78;background-position:0 80%;filter:blur(3px)}
+.detail .fogph.f1 .l1{opacity:.32}.detail .fogph.f1 .l2{opacity:.42}.detail .fogph.f1 .l3{display:none}
+.detail .fogph .pop{position:absolute;left:18px;bottom:16px;z-index:2;display:flex;flex-direction:column;gap:6px;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.detail .fogph .pop small{font:600 11px/1 var(--lat);letter-spacing:.12em;color:rgba(255,255,255,.75)}
+.detail .fogph .pop b{font:600 36px/1 var(--num);font-variant-numeric:tabular-nums}
+.detail .fogph.f2 .pop b{color:var(--ha)}
+.data-err{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:760px;margin:0 auto;background:#111;color:#fff;border-left:3px solid var(--ha);padding:12px 16px;font-size:13px;line-height:1.55;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+@media(max-width:820px){.orbit::before{width:620px;right:-470px;top:120px}.cal::before{height:auto}.cal::after{height:200px}}
+
+.c2 h2.en{font:700 clamp(40px,5.4vw,78px)/.98 var(--lat);letter-spacing:.01em;text-transform:uppercase;margin:0 0 18px}
+.c2 .kosub{font-size:clamp(19px,1.9vw,26px);font-weight:600;letter-spacing:-.02em;color:#ececec;margin:0 0 14px}
+/* 숫자 롤링: 0~9 띠를 굴려 목표 숫자에서 멈춤 */
+.stats dd .num{display:inline-flex;font:inherit;margin:0;color:inherit;letter-spacing:inherit}
+.stats dd .num .roll{display:inline-block;height:1.12em;line-height:1.12em;overflow:hidden;vertical-align:top;font:inherit;line-height:1.12em;margin:0;color:inherit;letter-spacing:inherit}
+.roll i{display:block;font-style:normal;transform:translateY(0);will-change:transform}
+.roll i b{display:block;height:1.12em;line-height:1.12em;font-weight:inherit}
+.stats dd .num .sr{display:block;font-size:1px;margin:0}
+.stats.go .roll i{transition:transform var(--dur,1.8s) cubic-bezier(.12,.82,.24,1) var(--dl,0s)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media print{
+@page{margin:14mm}
+:root{--ink:#111;--mute:#555;--line:#ccc}
+html,body{background:#fff;color:#111}
+.cal::before,.cal::after,.orbit::before,.nav,.hero,.close .fig,.close .ground,.calbox,.ow>svg,.star,.links{display:none!important}
+.print-only{display:block;padding:0 0 12mm;border-bottom:1px solid #ccc}
+.print-only h1{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:30pt;margin:0}
+.print-only p{margin:4pt 0 0;font-size:11pt}
+.band,.close .inner{padding:10mm 0}
+.cal,.docs,.about,.close{background:#fff;border-color:#ccc}
+.card,.panel,.node,.role{background:#fff;border-color:#ccc;break-inside:avoid}
+.card p.t,.panel ol li,.panel ul li,.node li{color:#222}
+.card .ph{max-height:55mm}
+.plist{display:block;margin:0;padding:0;list-style:none}
+.plist li{padding:4pt 0;border-bottom:1px solid #ddd;font-size:11pt}
+.ow{display:grid;grid-template-columns:1fr 1fr;padding:0;gap:6mm}
+.core{grid-column:1/-1;grid-row:auto;text-align:left}
+.nA,.nB,.nC,.nD{grid-column:auto;grid-row:auto}
+.rv{animation:none!important;opacity:1!important;transform:none!important}
+}
+
+/* ===== 하위 페이지 (#about 같은 해시 라우팅) ===== */
+.nav .sec a i{font:500 11px/1 var(--num);font-style:normal;color:#767676;margin-right:7px;letter-spacing:.04em}
+.nav .sec a[aria-current="page"]{color:#fff;box-shadow:inset 0 -2px 0 var(--ha)}
+.nav .sec a[aria-current="page"] i{color:var(--ha)}
+.menu{display:none;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:600 12px/1 var(--lat);letter-spacing:.2em;cursor:pointer}
+.menu:hover,.menu:focus-visible{background:#fff;color:#000}
+body.pg .nav{background:#000;border-bottom:1px solid var(--line)}
+main[hidden],#pages[hidden]{display:none}
+@media(max-width:1180px){.nav .ch{display:none}}
+@media(max-width:980px){.nav .sec a{padding:10px 8px;font-size:12px}.nav .sec a i{display:none}}
+@media(max-width:820px){
+.menu{display:inline-flex;align-items:center}
+.nav .sec{position:fixed;inset:64px 0 auto 0;margin:0;display:none;flex-direction:column;gap:0;background:#000;border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px}
+.nav .sec.open{display:flex}
+.nav .sec a{padding:16px 0;font-size:16px;border-bottom:1px solid var(--line)}
+.nav .sec a i{display:inline}
+.nav .sec a[aria-current="page"]{box-shadow:inset 3px 0 0 var(--ha);padding-left:14px}
+}
+
+/* 페이지 머리 */
+.phd{position:relative;isolation:isolate;overflow:hidden;padding:clamp(124px,13vw,184px) max(5vw,16px) clamp(40px,5vw,64px);background:#000;border-bottom:1px solid var(--line)}
+.phd::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/earth-night.webp) center 36%/cover no-repeat;opacity:.5}
+.phd::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.2) 100%),linear-gradient(180deg,rgba(0,0,0,.85) 0,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 72%,rgba(0,0,0,.6) 100%)}
+.phd .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.crumb{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px;font:600 11px/1.4 var(--lat);letter-spacing:.2em;color:#767676;text-transform:uppercase}
+.crumb a{color:#bdbdbd;text-decoration:none}
+.crumb a:hover,.crumb a:focus-visible{color:#fff}
+.phd h1{margin:0;font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:-.045em;font-weight:700;text-wrap:balance}
+.phd .lead{margin:0;color:#bdbdbd;font-size:17px;line-height:1.7;max-width:34em}
+.phd .eye{color:#9c9c9c}
+
+/* 페이지 본문: 밝은 면 / 어두운 면 */
+.pbd{padding:clamp(48px,6vw,88px) max(5vw,16px) clamp(88px,10vw,140px)}
+.pbd.light{--ink:#0a0a0a;--bg:#fff;--mute:#5c5c5c;--line:#d9d9d9;background:#fff;color:#0a0a0a}
+
+.pbd .eye{color:var(--mute)}
+.pbd h2.st{margin:0 0 20px;font:600 12px/1.2 var(--lat);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.light .btn,.about .btn{border-color:#0a0a0a;color:#0a0a0a}
+.light .btn:hover,.light .btn:focus-visible,.about .btn:hover,.about .btn:focus-visible{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.light .btn.solid,.about .btn.solid{background:#0a0a0a;color:#fff}
+.light .btn.solid:hover,.light .btn.solid:focus-visible,.about .btn.solid:hover{background:#fff;color:#0a0a0a}
+.phd h1:focus{outline:none}
+button.btn{background:transparent;color:inherit;cursor:pointer}
+.btn[hidden],.pbd [hidden]{display:none!important}
+.sw.mini{margin:0}
+.aff{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.aff img{display:block;width:92px;height:auto}
+.aff small{display:block;font:600 11px/1 var(--lat);letter-spacing:.18em;color:var(--mute);margin-bottom:8px}
+.aff b{display:block;font-size:18px;letter-spacing:-.02em}
+.aff span span{display:block;margin-top:4px;font-size:14px;color:var(--mute)}
+.aff i{font-style:normal;font-size:18px;color:var(--mute);transition:transform .2s,color .2s}
+.aff:hover i,.aff:focus-visible i{color:var(--ha);transform:translate(2px,-2px)}
+.aff:hover b,.aff:focus-visible b{color:var(--ha)}
+.foot .fid{display:inline-flex;align-items:center;gap:16px}
+.foot .smu img{display:block;width:58px;height:auto;opacity:.92}
+.foot .smu:hover img,.foot .smu:focus-visible img{opacity:1}
+.agrid{list-style:none;margin:0;padding:24px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,32px) clamp(12px,1.6vw,20px);border-top:1px solid var(--line)}
+.agrid a{display:block;text-decoration:none;color:inherit}
+.agrid .im{display:block;aspect-ratio:4/3;overflow:hidden;background:#111}
+.agrid img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.agrid .tt{display:block;margin-top:12px;font-size:16px;font-weight:600;line-height:1.4;letter-spacing:-.02em}
+.agrid a:hover img,.agrid a:focus-visible img{transform:scale(1.04)}
+.agrid a:hover .tt,.agrid a:focus-visible .tt{color:var(--ha)}
+.agrid a:focus-visible{outline:2px solid var(--ha);outline-offset:4px}
+@media(max-width:980px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.agrid .tt{font-size:14px}}
+.sw.mini :is(a,button){min-height:40px;padding:0 14px;letter-spacing:.04em}
+.btn.sm{min-height:40px;padding:10px 16px;font-size:12px}
+/* 아카이브 연도 선택: 보기·정렬 버튼과 같은 높이와 테두리 */
+.ysel{min-height:42px;padding:0 36px 0 14px;border:1px solid var(--line);border-radius:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230a0a0a' stroke-width='1.5'/%3E%3C/svg%3E") right 14px center no-repeat;color:#0a0a0a;font:600 13px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:.02em;appearance:none;cursor:pointer}
+.ysel:focus-visible{outline:2px solid var(--ha);outline-offset:-2px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.ext::after{content:" ↗";font-weight:400}
+.pempty{padding:40px 0;color:var(--mute);border-bottom:1px solid var(--line)}
+
+/* 홈에서 하위 페이지로 가는 줄 */
+.golinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(28px,3vw,40px)}
+.detail .go{display:inline-block;margin-top:14px;font:600 12px/1 var(--lat);letter-spacing:.14em;color:#fff;text-decoration:none;border-bottom:1px solid var(--ha);padding-bottom:5px}
+.detail .go:hover,.detail .go:focus-visible{color:var(--ha)}
+
+/* 분류 전환 */
+.sw button,.yr button{border:0;background:none;cursor:pointer;font-family:inherit;margin:0}
+.sw button:focus-visible,.yr button:focus-visible{outline:2px solid var(--ha);outline-offset:-2px}
+.sw{display:flex;flex-wrap:wrap;width:max-content;max-width:100%;margin:0 0 clamp(28px,3vw,40px);border:1px solid var(--line)}
+.sw :is(a,button){display:inline-flex;align-items:center;min-height:46px;padding:0 18px;font:600 12px/1 var(--lat);letter-spacing:.12em;color:var(--mute);text-decoration:none;border-right:1px solid var(--line)}
+.sw :is(a,button):last-child{border-right:0}
+.sw :is(a,button):hover,.sw :is(a,button):focus-visible{color:var(--ink)}
+.sw :is(a,button):is([aria-current="true"],[aria-pressed="true"]){background:var(--ink);color:var(--bg)}
+.sw :is(a,button) .c{margin-left:8px;font:500 13px/1 var(--num);opacity:.7}
+
+/* 소개 */
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:start}
+.ab figure{margin:0;background:#000;border:1px solid var(--line)}
+.ab figure img{display:block;width:100%;height:auto}
+.ab figcaption{padding:12px 16px;font:600 11px/1.4 var(--lat);letter-spacing:.16em;color:#8a8a8a;border-top:1px solid #222}
+.ab .word{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:0 0 32px}
+.ab .word div{padding:18px 0 20px}
+.ab .word div+div{border-left:1px solid var(--line);padding-left:20px}
+.ab .word b{display:block;font:700 clamp(30px,3.4vw,46px)/1 var(--lat);letter-spacing:.06em;text-transform:uppercase}
+.ab .word span{display:block;margin-top:8px;color:var(--mute);font-size:15px}
+.ab p{margin:0 0 18px;font-size:17px;line-height:1.8;color:#262626}
+
+/* 아카이브: 검색 */
+.tbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--ink)}
+.tbar p{margin:0;font:600 12px/1 var(--lat);letter-spacing:.16em}
+.tbar p b{font:500 22px/1 var(--num);letter-spacing:0;margin-left:6px;vertical-align:-2px}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:18px 14px 18px 0;border-bottom:1px solid var(--line);font-weight:400}
+.tbl thead th{padding-top:14px;padding-bottom:14px;font:600 11px/1 var(--lat);letter-spacing:.18em;color:var(--mute);border-top:1px solid var(--line);border-bottom:1px solid var(--ink)}
+.tbl .no{font:500 15px/1.5 var(--num);color:var(--ha);width:52px;white-space:nowrap}
+.tbl .dt{font:500 17px/1.4 var(--num);white-space:nowrap;width:150px}
+.tbl th[scope="row"] a{font-weight:600;font-size:17px;text-decoration:none;color:inherit}
+.tbl th[scope="row"] a:hover,.tbl th[scope="row"] a:focus-visible{color:var(--ha);text-decoration:underline;text-underline-offset:4px}
+.tbl th[scope="row"] small{display:block;margin-top:4px;font-size:14px;color:var(--mute);font-weight:400}
+
+.tbl tbody tr:hover{background:#f7f7f7}
+
+/* 기록 상세 */
+.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:0 0 clamp(32px,4vw,48px)}
+.meta div{padding:18px 48px 20px 0}
+.meta div+div{border-left:1px solid var(--line);padding-left:18px}
+.meta dt{font:600 11px/1 var(--lat);letter-spacing:.18em;color:var(--mute)}
+.meta dd{margin:12px 0 0;font-size:17px;font-weight:600}
+.meta dd.n{font:500 30px/1 var(--num)}
+.rec{max-width:46em;margin:0 0 clamp(48px,6vw,72px)}
+.rec p{margin:0;font-size:18px;line-height:1.85;color:#262626}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--ink)}
+.pager a{display:block;padding:20px 0;text-decoration:none;color:inherit}
+.pager a+a,.pager span+a{border-left:1px solid var(--line);padding-left:20px;text-align:right}
+.pager small{display:block;font:600 11px/1 var(--lat);letter-spacing:.18em;color:var(--mute);margin-bottom:10px}
+.pager b{font-size:17px}
+.pager a:hover b,.pager a:focus-visible b{color:var(--ha)}
+
+/* 사진 격자 */
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;padding:1px}
+.pgrid figure{outline:1px solid var(--line)}
+.pgrid figure{margin:0;background:var(--bg);display:flex;flex-direction:column}
+.pgrid .pbtn{display:block;width:100%;padding:0;border:0;background:#111;cursor:zoom-in;aspect-ratio:4/3;overflow:hidden}
+.pgrid .pbtn img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.pgrid .pbtn:hover img,.pgrid .pbtn:focus-visible img{transform:scale(1.03)}
+.pgrid .pbtn:focus-visible{outline:2px solid var(--ha);outline-offset:-2px}
+.pgrid figcaption{display:flex;gap:12px;align-items:baseline;padding:12px 14px 14px;font-size:14px;color:var(--mute)}
+.pgrid figcaption b{font:500 14px/1 var(--num);color:var(--ha);font-weight:500}
+.pgrid figcaption strong{color:var(--ink);font-weight:600}
+.pgrid figcaption p{margin:6px 0 0;font-size:14px}
+
+.lk{font:600 12px/1 var(--lat);letter-spacing:.14em;color:inherit;text-decoration:none;border-bottom:1px solid var(--ha);padding-bottom:5px;white-space:nowrap}
+.lk:hover,.lk:focus-visible{color:var(--ha)}
+
+/* 활동 궤적 */
+
+.yr :is(a,button){font:500 clamp(40px,5vw,64px)/1 var(--num);color:#bdbdbd;text-decoration:none;padding-right:24px}
+.yr :is(a,button):is([aria-current="true"],[aria-pressed="true"]){color:var(--ink)}
+
+/* 모집 */
+.rc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.status{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;font:600 12px/1 var(--lat);letter-spacing:.18em}
+.status::before{content:"";width:8px;height:8px;background:var(--ha)}
+.rc h2{margin:0 0 18px;font-size:clamp(28px,3.2vw,44px);line-height:1.15;letter-spacing:-.035em}
+.rc h2[lang="en"]{letter-spacing:-.02em;line-height:1.2}
+.rc h2 .ib{display:inline-block}
+.status span{letter-spacing:.04em;font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif}
+.rc p{margin:0 0 18px;font-size:17px;line-height:1.8;color:#262626}
+.steps{list-style:none;margin:32px 0;padding:0;border-top:1px solid var(--ink);counter-reset:s}
+.steps li{padding:16px 0;border-bottom:1px solid var(--line)}
+.steps b{display:block}
+.steps span{color:var(--mute);font-size:15px}
+.faq{border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:12px;align-items:center;padding:20px 0;cursor:pointer;font-weight:600;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{font:500 15px/1.6 var(--num);font-style:normal;color:var(--ha)}
+.faq summary::after{content:"";display:block;width:24px;height:24px;justify-self:end;align-self:center;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M8 1.5v13M1.5 8h13' stroke='%23000' stroke-width='1.6' fill='none' stroke-linecap='square'/%3E%3C/svg%3E") center/16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M8 1.5v13M1.5 8h13' stroke='%23000' stroke-width='1.6' fill='none' stroke-linecap='square'/%3E%3C/svg%3E") center/16px no-repeat}
+.faq summary::after{transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+.faq details[open]:not(.closing)>summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 0 22px;color:#333;line-height:1.8}
+.faq .fa{overflow:hidden}
+/* FAQ 묶음(가입·활동·회비): 한 번 더 여닫는 상위 칸 */
+.faq details.fg{border-bottom:1px solid var(--ink)}
+.faq .fg>summary{padding:24px 0;font-size:19px;font-weight:700;align-items:center}
+.faq .fg>summary small{margin-left:10px;font:500 13px/1 var(--num);color:var(--mute);vertical-align:2px}
+.faq .fgt{margin:0;font:inherit;letter-spacing:inherit}
+.faq .fg>summary::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M5.5 2.5L11 8l-5.5 5.5' stroke='%23000' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M5.5 2.5L11 8l-5.5 5.5' stroke='%23000' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");transform:rotate(0deg)}
+.faq details.fg[open]:not(.closing)>summary::after{transform:rotate(90deg)}
+.faq .fgi{padding:0 0 10px}
+.faq .fgi details:first-child{border-top:1px solid var(--line)}
+.faq .fgi details:last-child{border-bottom:0}
+.faq .fgi summary{font-size:16px}
+.faq a{color:inherit;text-underline-offset:3px}
+
+/* 뉴스 */
+
+/* 사진 뷰어 */
+dialog.vw{padding:0;border:1px solid #333;background:#000;color:#fff;width:min(1200px,96vw);max-width:none;max-height:96vh;overflow:hidden}
+dialog.vw::backdrop{background:rgba(0,0,0,.9)}
+.vw figure{margin:0}
+.vw img{display:block;width:100%;height:min(78vh,820px);object-fit:contain;background:#000}
+.vw .vb{display:flex;align-items:center;gap:16px;padding:12px 14px 12px 18px;border-top:1px solid #262626}
+.vw .vt{flex:1;min-width:0}
+.vw .vt b{display:block;font-size:15px}
+.vw .vt span{font:600 11px/1.4 var(--lat);letter-spacing:.16em;color:#8a8a8a}
+.vw .vc{font:500 18px/1 var(--num);color:#bdbdbd;white-space:nowrap}
+.vw button{min-width:44px;min-height:44px;border:1px solid #444;background:transparent;color:#fff;font:400 18px/1 var(--lat);cursor:pointer}
+.vw button:hover,.vw button:focus-visible{background:#fff;color:#000;border-color:#fff}
+
+@media(max-width:980px){
+.phd .wrap,.ab,.rec,.rc{grid-template-columns:minmax(0,1fr)}
+.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+}
+@media(max-width:760px){
+.tbl thead{display:none}
+.tbl,.tbl tbody,.tbl tr{display:block}
+.tbl tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tbl th,.tbl td{padding:0;border:0}
+.tbl .no{width:auto;grid-row:span 2}
+.tbl .dt{width:auto}
+.tbl th[scope="row"]{grid-column:2}
+.tbl td.pl{grid-column:2;font-size:14px;color:var(--mute)}
+.tbl td.pl::before{content:attr(data-label) " · ";font:600 10px/1 var(--lat);letter-spacing:.14em}
+
+.vw img{height:min(62vh,600px)}
+}
+@media(max-width:560px){
+.pgrid{grid-template-columns:minmax(0,1fr)}
+
+.ab .word{grid-template-columns:minmax(0,1fr)}
+.ab .word div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+.pager{grid-template-columns:minmax(0,1fr)}
+.pager a+a,.pager span+a{border-left:0;padding-left:0;text-align:left;border-top:1px solid var(--line)}
+.sw{width:100%}
+.sw :is(a,button){flex:1 1 auto;justify-content:center;padding:0 12px}
+.faq details p{padding-left:0}
+}
+@media(max-width:420px){.phd h1{font-size:34px;overflow-wrap:anywhere}.meta{grid-template-columns:minmax(0,1fr)}.meta div+div,.meta div:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line)}.meta dd.n{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.pgrid .pbtn img,.tl .ar{transition:none}}
+@media print{#pages .phd{padding:0 0 8mm;background:#fff;color:#111}.phd .lead,.crumb{color:#444}.pbd{padding:0;background:#fff}.tbar .btns,.sw,.pager,.golinks{display:none!important}.tbl tbody tr:hover{background:none}}
+
+/* Pretendard 통일: 숫자는 고정폭 숫자로 정렬 */
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.01em}
+.stats dd,.fee,.cbar h3,.day .n,.meta dd.n,.yr button,.mon h2,.tl .no,.tl .dt,.tbl .no,.tbl .dt,.vw .vc,.hud b,.tbar p b,.node h3 .cnt,.sw .c,.pgrid figcaption b{font-variant-numeric:tabular-nums}
+.stats dd,.fee,.mon h2,.yr button{letter-spacing:-.035em;font-weight:600}
+
+/* 색 정리: 밝은 바탕에서는 한 단계 어두운 빨강(대비 5.35:1) */
+.about,.refs,.docs,.pbd.light{--ha:#cc2a22}
+
+/* 메인 다듬기: 섹션 사이 여백, 모바일 카드 압축 */
+.nw{white-space:nowrap}
+.about{padding-bottom:clamp(56px,6vw,88px)}
+.refs{padding-top:0}
+.refs>.wrap{border-top:1px solid #0a0a0a;padding-top:clamp(56px,6vw,88px)}
+@media(max-width:600px){
+.cards .card:not(:first-child){flex-direction:row;align-items:stretch}
+.cards .card:not(:first-child) .ph{flex:0 0 112px;aspect-ratio:auto;min-height:112px}
+.cards .card:not(:first-child) figcaption{flex:1 1 auto;min-width:0;padding:14px 16px 16px}
+.cards .card:not(:first-child) .k{margin-bottom:8px}
+.cards .card:not(:first-child) h3{font-size:17px;margin-bottom:4px}
+.cards .card:not(:first-child) p.t{display:none}
+}
+
+/* 회비: 칸이 좁으면 '학기당'을 숫자 아래로 */
+.fee{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:6px;white-space:normal}
+.fee span{white-space:nowrap}
+.fee small{margin-left:0;white-space:nowrap}
+
+/* ===== 모바일 스크롤 연출: 첫 화면 렌즈 → 문장 → 렌즈 속 활동 3개 → 유성 → 모집 별자리 ===== */
+.ms{display:none}
+@media(max-width:820px){
+.hero{height:1170vh}
+#semester,#refs,section.close{display:none}
+.scope{transform:scale(var(--s0,1));opacity:var(--o0,1)}
+.credit{opacity:calc(var(--d) * (1 - var(--qx,0)))}
+.c3{opacity:calc(var(--e) * (1 - var(--qx,0)))}
+.ms{display:block;position:absolute;inset:0;z-index:4;pointer-events:none}
+.mdark{position:absolute;inset:0;background:#000;opacity:0}
+.mbg{position:absolute;inset:0;opacity:0;overflow:hidden}
+.mbg img{width:100%;height:100%;object-fit:cover;object-position:28% 50%;opacity:.66;filter:brightness(1.06) saturate(1.08);transform:scale(1.06)}
+.mbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.46) 0,rgba(0,0,0,.09) 40%,rgba(0,0,0,.54) 100%)}
+.ms .mrec.on,.ms .mskip.on{pointer-events:auto}
+.mq{position:absolute;z-index:1;text-shadow:0 1px 12px rgba(0,0,0,.6);left:max(6vw,20px);right:max(6vw,20px);margin:0;font-size:clamp(20px,5.6vw,26px);font-weight:600;line-height:1.55;letter-spacing:-.02em;color:#f5f5f5;opacity:0;white-space:nowrap}
+.mq .a,.mq .b{display:block}
+.mq .gh{visibility:hidden}
+.mscope{position:absolute}
+.ml{position:absolute;inset:0;margin:0;border-radius:50%;overflow:hidden;opacity:0;transform:scale(0);box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+.ml img{width:100%;height:100%;object-fit:cover;display:block}
+.ml::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;opacity:var(--w,0);box-shadow:inset 0 0 40px 10px rgba(0,0,0,.55)}
+.mcap{position:absolute;left:max(6vw,20px);right:max(6vw,20px);opacity:0;color:#f5f5f5;text-align:center}
+.mcap span{display:block;font-size:13px;color:#9c9c9c;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.mcap b{display:block;margin-top:6px;font-size:clamp(19px,5.2vw,24px);font-weight:600;letter-spacing:-.02em}
+.msky{position:absolute;inset:0;width:100%;height:100%}
+.mground{position:absolute;left:0;right:0;bottom:0;opacity:0}
+.mground img{display:block;width:100%;height:auto;max-height:26svh;object-fit:cover;object-position:50% 100%}
+.mrec{position:absolute;left:max(6vw,20px);right:max(6vw,20px);top:13svh;opacity:0;transform:translateY(16px)}
+.mrec .eye{color:#9c9c9c;margin:0 0 10px}
+.mrec h3{margin:0 0 10px;font-size:clamp(28px,8vw,38px);line-height:1.15;letter-spacing:-.035em;color:#fff}
+.mrec p{margin:0;color:#bdbdbd;font-size:15px;line-height:1.6}
+.mrec .links{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.mrec .btn{min-height:44px}
+.mall{display:inline-block;margin-top:16px;font-size:14px;color:#d9d9d9;text-decoration:none;border-bottom:1px solid var(--ha);padding:6px 0}
+.mskip{position:absolute;right:max(5vw,16px);bottom:calc(16px + env(safe-area-inset-bottom));min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.55);color:#f5f5f5;font:600 13px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:.02em;opacity:0;transition:opacity .25s}
+.mskip.on{opacity:1}
+
+}
+/* 휴대폰: 1줄 기록 수 + 연도, 2줄 보기 + 정렬. 인쇄 버튼은 숨김 */
+@media(max-width:760px){#aprint{display:none}}
+@media(max-width:560px){
+.tbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 8px}
+.tbar .btns{display:contents}
+.tbar .ysel{justify-self:end}
+.tbar .sw.mini{width:100%}
+.tbar .sw.mini :is(a,button){padding:0 8px}
+}
+@media(max-width:820px){.phd::before{background-image:url(img/earth-night-s.webp)}.mn{background-image:url(img/moons-s.webp)}}
+.sub #top{display:none}
+/* 휴대폰: 현장 사진 2열, 페이지 머리 압축(경로만 남기고 중복 라벨 숨김) */
+@media(max-width:820px){
+.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pgrid figure:last-child:nth-child(odd){grid-column:1/-1}
+.pgrid figure:last-child:nth-child(odd) .pbtn{aspect-ratio:16/9}
+.phd{padding:96px 20px 28px}
+.phd .eye{display:none}
+.phd .crumb{margin-bottom:14px}
+.phd .wrap{gap:14px}
+.phd .lead{font-size:15px;line-height:1.65}
+}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fee-old{margin:4px 0 18px;font-size:15px;line-height:1.6;color:#6b6b6b}
+
+.vc{margin:0;min-width:4.6em;font:500 15px/1 var(--num);font-variant-numeric:tabular-nums;color:#8a8a8a}
+.vc b{color:#fff;font-weight:600}
+
+/* 소개: 오른쪽 열 안의 ORIGIN · MISSION & VISION, 맨 아래 소속·버튼 */
+.ab{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.mvb{margin-top:clamp(40px,4.4vw,56px);padding-top:22px;border-top:1px solid var(--ink)}
+.mvh{margin:0 0 16px;font:600 12px/1.2 var(--lat);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.ab .mvb p.mvl{margin:0 0 16px;font-size:clamp(20px,1.9vw,26px);font-weight:700;line-height:1.5;letter-spacing:-.03em;color:#0a0a0a;text-wrap:balance}
+.abf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;margin-top:clamp(56px,7vw,96px);padding-top:24px;border-top:1px solid var(--ink)}
+.abf .aff{margin:0;padding:0;border:0;flex:0 1 auto}
+@media(max-width:980px){.ab{grid-template-columns:minmax(0,1fr)}.ab figure{max-width:440px}}
+@media(max-width:560px){.abf{flex-direction:column;align-items:stretch}.abf .btns{display:flex;flex-wrap:wrap;gap:10px}}
+
+/* 조직도: 회비와 재정 띠 + 운영진 칸 */
+.fin{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1.6fr);gap:16px 32px;align-items:center;padding:22px 0;border-top:1px solid #0a0a0a;border-bottom:1px solid #d9d9d9;margin-bottom:clamp(40px,5vw,64px)}
+.fin h3{margin:0;font-size:18px;font-weight:700}
+.fin .fee{font-size:clamp(28px,3vw,36px);margin:0 0 4px}
+.fin .fee-old{margin:0;font-size:13px;line-height:1.55;color:#5c5c5c}
+.fin ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fin li{position:relative;padding-left:12px;font-size:14.5px;line-height:1.6;color:#333}
+.fin li::before{content:"";position:absolute;left:0;top:.8em;width:5px;height:1px;background:#888}
+/* 동아리 회칙: 회비와 재정 위의 접이식 칸 */
+.rules{border-top:1px solid #0a0a0a}
+.rules summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:64px;cursor:pointer}
+.rules summary::-webkit-details-marker{display:none}
+.rules summary h3{margin:0;font-size:18px;font-weight:700}
+.rules summary::after{content:"+";font-size:22px;font-weight:400;line-height:1;transition:transform .25s}
+.rules[open] summary::after{transform:rotate(45deg)}
+.rules summary:focus-visible{outline:2px solid #cc2a22;outline-offset:2px}
+.rules-body{columns:2 340px;column-gap:56px;padding:0 0 26px}
+.rules-body section{break-inside:avoid;padding-top:14px}
+.rules-body h4{margin:0 0 8px;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:#5c5c5c}
+.rules-body p{margin:0 0 8px;font-size:14.5px;line-height:1.75;color:#333}
+.rules-body p b{color:#0a0a0a;font-weight:600;margin-right:.35em}
+.rules-body ol{margin:0 0 10px;padding-left:1.25em;font-size:14px;line-height:1.75;color:#333}
+.rules-body ol ul{margin:0;padding-left:1em;list-style:"– "}
+/* ===== 운영진: 우주 궤도 조직도 ===== */
+.team{position:relative;isolation:isolate;margin-top:clamp(48px,6vw,80px)}
+.team .thd{display:flex;align-items:baseline;gap:16px;padding-top:14px;border-top:1px solid currentColor;margin-bottom:20px}
+.team .thd h3{margin:0;font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.03em}
+.team .thd .gen{margin-left:.5em;font:inherit;color:inherit}
+.crew-sky{position:relative}
+.orb-vis{position:relative;aspect-ratio:2.35/1;overflow:hidden;isolation:isolate;touch-action:pan-y;color:#f2f2f2}
+.orb-vis canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.ov-name,.ov-pick{position:absolute;left:50%;top:var(--cy,54%);z-index:2;pointer-events:none;transition:opacity .4s}
+.ov-name{transform:translate(-50%,-52%);margin:0;font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;font-size:clamp(30px,4.4vw,54px);letter-spacing:.005em;white-space:nowrap;color:#f4f1ea;text-shadow:0 0 28px rgba(140,160,255,.25),0 0 2px rgba(0,0,0,.6)}
+.ov-pick{transform:translate(-50%,-50%);width:min(40%,420px);text-align:center;opacity:0}
+.ov-pick b{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;color:#ff5a4f}
+.ov-pick em{display:block;margin:0 0 8px;font-style:normal;font-size:12.5px;color:#9ea3b2}
+.ov-pick strong{display:block;margin:5px 0 4px;font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:-.04em;color:#fff}
+.ov-pick span i{font-style:normal;white-space:nowrap}
+.ov-pick span i.long{white-space:normal}
+.ov-pick span{display:block;font-size:14px;line-height:1.6;color:#d6d8de;word-break:keep-all;text-shadow:0 0 8px rgba(0,0,0,.8)}
+.orb-vis.picked .ov-pick{opacity:1}
+.orb-vis.picked .ov-name{opacity:0}
+.cstar{position:absolute;left:0;top:0;z-index:3;margin:0;padding:0;border:0;background:none;cursor:pointer;will-change:transform}
+.cstar span{display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;border:1px solid rgba(255,255,255,.26);border-radius:999px;background:rgba(8,10,18,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-size:13px;font-weight:600;letter-spacing:-.01em;line-height:1;white-space:nowrap;color:#e8eaf0;transition:border-color .25s,color .25s,opacity .3s}
+.cstar span::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8);transition:background .25s,box-shadow .25s}
+.cstar span b{font-weight:600;display:none}
+.orb-vis.names .cstar span b,.cstar.on span b{display:inline}
+.orb-vis.picked .cstar:not(.on){z-index:1}
+.orb-vis.picked .cstar:not(.on) span{opacity:.3}
+.cstar.on{z-index:4}
+.cstar.on span,.cstar:focus-visible span{border-color:#ff5a4f;color:#fff}
+.cstar.on span::before{background:#ff5a4f;box-shadow:0 0 8px rgba(255,90,79,.9)}
+.cstar:focus-visible{outline:none}
+.strip{position:relative;z-index:1;list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));gap:1px;background:#d9d9d9;border:1px solid #d9d9d9}
+.strip li{position:relative;background:#fff;padding:11px 11px 12px;cursor:pointer;transition:background .25s}
+.strip li::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:#cc2a22;transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.strip li.on{background:#fafafa}.strip li.on::before{transform:none}
+.strip .r{display:block;font-size:11.5px;font-weight:600;color:#cc2a22}
+.strip .n{display:block;margin-top:3px;font-size:15px;font-weight:700;letter-spacing:-.03em;color:#0a0a0a}
+.strip .m{display:block;margin-top:2px;font-size:11px;color:#5c5c5c;word-break:keep-all}
+.orb-ct{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin:18px 0 0;font-size:13px;line-height:1.7;color:#5c5c5c}
+.orb-ct img{flex:none;width:56px;height:56px;object-fit:contain}
+.orb-ct b{display:block;font-size:12px;font-weight:600;color:#0a0a0a}
+.orb-ct a{color:#0a0a0a;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#cc2a22;overflow-wrap:anywhere}
+.past{margin-top:clamp(28px,4vw,40px);border-top:1px solid #d9d9d9;border-bottom:1px solid #d9d9d9}
+.past summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:50px;cursor:pointer;font-size:15px;font-weight:600}
+.past summary::-webkit-details-marker{display:none}
+.past summary::after{content:"+";font-size:20px;font-weight:400;transition:transform .25s}
+.past[open] summary::after{transform:rotate(45deg)}
+.past .ptw{overflow-x:auto;padding-bottom:14px}
+.past table{width:100%;border-collapse:collapse;font-size:13.5px;white-space:nowrap}
+.past th,.past td{padding:9px 12px 9px 0;text-align:left;border-top:1px solid #e2e2e2}
+.past th{font-weight:600;color:#5c5c5c;font-size:12.5px}
+.past .vac{color:#9a9a9a}
+.docs{overflow-x:clip}
+
+/* 밤으로 내려가기: 회비와 재정 아래부터 저녁 하늘처럼 어두워지고, 조직도부터 푸터까지 하나의 밤하늘 */
+.docs{padding-bottom:0}
+.team{margin-top:0;padding:clamp(150px,14vw,200px) 0 clamp(64px,8vw,104px);color:#f2f2f2;--sky-h:clamp(900px,78vw,1150px)}
+.team::before,.team::after{content:"";position:absolute;z-index:-1;top:0;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none}
+/* 우주 사진은 역대 운영진을 접은 상태의 높이(--sky-h, 스크립트가 잼)에 고정하고 아래로 갈수록 검게. 펼쳐서 늘어난 부분은 검정.
+   사진 밝기는 rgba(0,0,0,.25)의 .25로 조절(클수록 어두움) */
+.team::before{bottom:0;background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--sky-h)*.58),rgba(0,0,0,.55) calc(var(--sky-h)*.82),#000 var(--sky-h)) 0 0/100% 100% no-repeat,linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)) 0 0/100% 100% no-repeat,url(img/team-sky.webp) 50% 0/max(100%,calc(var(--sky-h)*4/3)) auto no-repeat,#000}
+.team::after{height:160px;background:linear-gradient(180deg,#f2f2f2 0,#e4e6eb 16px,#bfc3cd 38px,#7a8093 66px,#353a4c 96px,rgba(12,14,22,.6) 124px,rgba(5,6,11,0) 156px)}
+.team .thd{border-top-color:rgba(255,255,255,.55)}
+.strip{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.14)}
+.strip li{background:rgba(8,10,18,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.strip li.on{background:rgba(255,255,255,.08)}
+.strip li::before{background:#ff5a4f}
+.strip .r{color:#ff5a4f}.strip .n{color:#fff}.strip .m{color:#a8adba}
+.orb-ct{color:#a8adba}.orb-ct b,.orb-ct a{color:#f2f2f2}.orb-ct a{text-decoration-color:#ff5a4f}
+.orb-ct .lg{filter:drop-shadow(0 0 .6px rgba(255,255,255,.8)) drop-shadow(0 0 10px rgba(150,170,255,.28))}
+.past{border-color:rgba(255,255,255,.2);color:#f2f2f2}
+.past th,.past td{border-top-color:rgba(255,255,255,.12)}
+.past th{color:#8a8fa0}.past .vac{color:#6f7385}
+
+@media(max-width:860px){.orb-vis{aspect-ratio:1/1.06}.cstar span{font-size:12px;gap:6px;padding:5px 9px 5px 8px}.ov-pick{width:52%}.ov-pick strong{margin:4px 0 6px}.ov-pick span{font-size:12.5px;line-height:1.5}.strip{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}.strip li{display:flex;align-items:baseline;gap:7px;padding:9px 11px}.strip .r{font-size:11px}.strip .n{margin:0;font-size:14px}.strip .m{display:none}.strip li:last-child:nth-child(odd){grid-column:1/-1}.orb-ct{margin-top:14px}.orb-ct img{width:48px;height:48px}.orb-ct{justify-content:flex-start}.team{padding-top:132px}}
+@media(prefers-reduced-motion:reduce){.cstar span,.cstar span::before,.strip li,.strip li::before{transition:none}}
+@media(max-width:860px){.fin{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fin ul{grid-column:1/-1}}
+@media(max-width:560px){.fin{grid-template-columns:minmax(0,1fr);gap:12px}}
+
+/* 교류 네트워크: 떠다니는 항목과 중심 궤도 */
+.ow{align-items:stretch}
+.ow .core{align-self:center}
+.ow .ol{fill:none;stroke:#fff;stroke-opacity:.28;stroke-width:1;transition:stroke-opacity .3s,stroke .3s,stroke-width .3s}
+.ow .os{fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:1.6;stroke-dasharray:1.5 26;stroke-linecap:round;animation:oflow 3.2s linear infinite}
+@keyframes oflow{to{stroke-dashoffset:-55}}
+.ow:not(.live) .os{animation-play-state:paused}
+.ow .or{fill:none;stroke:#fff;stroke-opacity:.16}
+.ow .or.d{stroke-dasharray:2 7;stroke-opacity:.2}
+.ow .or.f{stroke-opacity:.06}
+.ow .osat{fill:var(--ha)}
+.ow.hov .ol:not(.hot),.ow.hov .os:not(.hot){stroke-opacity:.07}
+.ow .ol.hot{stroke:var(--ha);stroke-opacity:.95;stroke-width:1.5}
+.ow .os.hot{stroke-opacity:1;animation-duration:1s}
+.node{transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .35s,background .35s,opacity .35s;will-change:translate}
+.node:hover{transform:scale(1.03);border-top-color:var(--ha);background:#060606}
+.ow.hov .node:not(:hover){opacity:.5}
+.node .star{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #0a0a0b,0 0 12px 2px rgba(255,255,255,.45);transition:transform .35s,background .35s,box-shadow .35s}
+.node:hover .star{transform:scale(1.4);background:var(--ha);box-shadow:0 0 0 4px #0a0a0b,0 0 14px 3px rgba(232,53,44,.55)}
+.core .star{border-radius:50%;box-shadow:0 0 18px 4px rgba(232,53,44,.45)}
+@media(prefers-reduced-motion:reduce){.ow .os{animation:none;stroke-opacity:0}.node,.node .star{transition:none}.node:hover{transform:none}}
+
+/* 교류 네트워크 배경: ISS에서 본 은하수 */
+#orbit{background-color:#0a0a0b;background-image:linear-gradient(180deg,rgba(10,10,11,.84) 0%,rgba(10,10,11,.46) 36%,rgba(10,10,11,.5) 70%,rgba(10,10,11,.8) 100%),url(img/net-bg.webp);background-size:cover;background-position:center 45%;background-repeat:no-repeat}
+#orbit::before{display:none}
+#orbit .core{position:relative;z-index:1}
+#orbit .core b,#orbit .core span{position:relative;display:block;width:max-content;margin-left:auto;margin-right:auto;padding:4px 10px;background:rgba(10,10,11,.78)}
+#orbit .core b{margin-top:22px}
+@media(max-width:820px){#orbit .core b,#orbit .core span{margin-left:0;margin-right:0;padding:0;background:none}#orbit .core b{margin-top:0}}
+#orbit .node{background:rgba(0,0,0,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#orbit .node:hover{background:rgba(6,6,6,.86)}
+@media(max-width:820px){#orbit{background-image:linear-gradient(180deg,rgba(10,10,11,.86),rgba(10,10,11,.62) 40%,rgba(10,10,11,.84)),url(img/net-bg-s.webp)}}
+
+/* 푸터 출처: 접어 두기 */
+.foot{align-items:center}
+.fcred{font-size:12px;color:#8a8a8a}
+.fcred summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:6px 0;color:#8a8a8a;transition:color .2s}
+.fcred summary::-webkit-details-marker{display:none}
+.fcred summary::after{content:"+";font-size:15px;line-height:1;transition:transform .25s}
+.fcred[open] summary::after{transform:rotate(45deg)}
+.fcred summary:hover,.fcred[open] summary{color:#f2f2f2}
+.fcred ul{list-style:none;margin:10px 0 4px;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:6px}
+.fcred li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;line-height:1.55}
+.fcred li b{font-weight:500;color:#bdbdbd}
+.fcred a{color:#bdbdbd;text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:2px}
+.fcred a:hover{color:#fff}
+.fcred[open]{flex-basis:100%}
+@media(max-width:560px){.fcred li{grid-template-columns:minmax(0,1fr);gap:0}}
+/* 교류 네트워크 위쪽을 활동 달력 아래 색에 맞춤 */
+#orbit{background-color:#030306;background-image:linear-gradient(180deg,#030306 0%,rgba(3,3,6,.92) 10%,rgba(3,3,6,.55) 34%,rgba(3,3,6,.5) 70%,rgba(0,0,0,.85) 100%),url(img/net-bg.webp)}
+@media(max-width:820px){#orbit{background-image:linear-gradient(180deg,#030306 0%,rgba(3,3,6,.9) 12%,rgba(3,3,6,.6) 40%,rgba(0,0,0,.86) 100%),url(img/net-bg-s.webp)}}
+
+/* 휴대폰 터치 영역 넓히기: 보이는 모양과 자리는 그대로, 누를 수 있는 범위만 위아래로 키움 */
+.nav .mark{padding:12px 0;margin:-12px 0}
+.crumb a{padding:8px 0;margin:-8px 0}
+.detail .go{margin-top:4px;padding-top:10px}
+</style>
+<script>/* 하위 페이지로 바로 들어오면 메인 사진을 받지 않음 */if(/^#(about|archive|activities|recruit|log-|docs|network|orbit|calendar|\/)/.test(location.hash))document.documentElement.classList.add("sub")</script>
+</head>
+<body>
+<header class="nav">
+<a class="mark" href="#top" aria-label="Traumflug 메인">TRAUMFLUG</a>
+<button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="gnb">MENU</button>
+<nav class="sec" id="gnb" aria-label="주요 메뉴"><a href="#about">소개</a><a href="#archive">공식 아카이브</a><a href="#activities">활동 궤적</a><a href="#recruit">모집</a></nav>
+<nav class="ch" aria-label="동아리 채널">
+<a href="https://www.instagram.com/traumflug_smu/" target="_blank" rel="noopener">인스타그램</a>
+<a href="https://cafe.naver.com/traumflug" target="_blank" rel="noopener">네이버 카페</a>
+</nav>
+</header>
+
+<main id="top">
+<section class="hero" id="hero" aria-label="Traumflug 소개">
+<div class="pin">
+<figure class="layer l1"><img src="city.webp" fetchpriority="high" alt="굴절망원경 두 대 너머로 보이는 한강과 서울 야경, 그 위의 별"></figure>
+<figure class="layer l2"><img src="rooftop.webp" loading="lazy" decoding="async" alt="옥상에 망원경을 세워 두고 밤하늘을 관측하는 동아리 부원들"></figure>
+<div class="scrim"></div>
+<div class="night"></div>
+
+<div class="scope">
+<div class="lens" aria-hidden="true"><div class="sky"><picture><source media="(max-width:820px)" srcset="img/eso-lens-s.webp"><img src="img/eso-lens.webp" loading="lazy" decoding="async" alt=""></picture></div></div>
+<div class="ring" aria-hidden="true"><i class="tick"></i></div>
+<p class="credit">사진 <a href="https://www.eso.org/public/images/potw1613a/" target="_blank" rel="noopener">ESO/Luis Calçada/Herbert Zodet</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+</div>
+
+<div class="copy c1">
+<p class="eye ln">SMU ASTRONOMY CLUB · <span class="nw">EST. 2026</span></p>
+<h1><span class="ln">서울 도심에서</span><span class="ln">밤하늘을 관측합니다.</span></h1>
+<p>상명대학교 천문 동아리 Traumflug. 옥상 관측, 천문대 탐방, 세미나를 운영합니다.</p>
+</div>
+
+<div class="copy c2">
+<h2 class="en" lang="en">FIND YOUR PLACE<br>IN SPACE</h2>
+<p class="kosub">밤하늘 아래, 누구에게나 자리가 있습니다.</p>
+<p>천체를 직접 찾고, 서로에게 설명합니다. 전공 제한 없이 가입할 수 있습니다.</p>
+</div>
+
+<div class="copy c3" id="c3">
+<p class="club eye">SANGMYUNG UNIVERSITY ASTRONOMY CLUB</p>
+<h2>Traumflug</h2>
+<p>독일어 Traum(꿈)과 Flug(비행). 2026년 창립한 상명대학교 천문 동아리입니다.</p>
+<ul>
+<li><b>천체 관측</b><span>정기 관측회, 옥상 관측</span></li>
+<li><b>천체 해설</b><span>관측 대상 발표</span></li>
+<li><b>천문대 탐방</b><span>공공 천문대, 타 대학 교류</span></li>
+<li><b>딥스카이</b><span>메시에 목록 110개 관측 목표</span></li>
+</ul>
+<div class="links">
+<a class="btn solid" href="https://www.instagram.com/traumflug_smu/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@traumflug_smu</a>
+<a class="btn" href="https://cafe.naver.com/traumflug" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>네이버 카페</a>
+</div>
+</div>
+
+<aside class="hud" aria-label="관측 거리">
+<div class="hrow"><span>ALTITUDE<b id="dist">0 km</b></span><span class="r">TARGET<b>MOON · 384,400 km</b></span></div>
+<div class="bar"><i></i></div>
+</aside>
+
+<p class="cue">SCROLL</p>
+<div class="ms" id="ms">
+<div class="mdark" id="mdark"></div>
+<div class="mbg" id="mbg" aria-hidden="true"><img src="img/g/obs-main.webp" alt="" loading="lazy" decoding="async"></div>
+<p class="mq" id="mq"><span class="a">함께 올려다본 밤하늘은</span><span class="b"><span class="gh" aria-hidden="true">함께 올려다본 </span>추억으로 남습니다.</span></p>
+<div class="mscope" id="mscope">
+<figure class="ml"><img data-src="img/g/ot-lens.webp" alt="1기 오리엔테이션에서 Traumflug 소개 화면을 띄운 강의실" decoding="async" style="object-position:24% 50%"></figure>
+<figure class="ml"><img data-src="img/g/choiso-lens.webp" alt="인왕산 초소책방 테라스에 모인 부원들" decoding="async"></figure>
+<figure class="ml"><img data-src="img/g/mapo-lens.webp" alt="마포365천문대 옥상에서 망원경으로 하늘을 보는 부원들" decoding="async"></figure>
+<figure class="ml"><img data-src="img/cal-1114.webp" alt="Traumflug 정기 관측회에서 불꽃을 든 부원들" decoding="async"></figure>
+</div>
+<div class="mcap"><span>2026.09.09 · 상명대학교 서울캠퍼스</span><b>1기 오리엔테이션</b></div>
+<div class="mcap"><span>2026.09.16 · 인왕산 더숲 초소책방 테라스</span><b>인왕산 초소책방 별자리 관측</b></div>
+<div class="mcap"><span>2026.11.05 · 마포365천문대</span><b>마포365천문대 관측</b></div>
+<div class="mcap"><span>2026.11.14–15 · 경기 가평 하이문빌리지</span><b>Traumflug 정기 관측회</b></div>
+<canvas class="msky" id="msky" aria-hidden="true"></canvas>
+<div class="mground" aria-hidden="true"><img src="img/closing-people.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="mrec" id="mrec">
+<p class="eye">2027 RECRUITMENT</p>
+<h3>Traumflug<br>2기 부원 모집</h3>
+<p>상시 모집 중입니다. 지원 방법과 관측 공지는 인스타그램에 올립니다.</p>
+<div class="links"><a class="btn solid" href="#recruit">모집 안내</a><a class="btn" href="https://www.instagram.com/traumflug_smu/" target="_blank" rel="noopener">인스타그램</a></div>
+<a class="mall" href="#archive">전체 활동 기록 보기 →</a>
+</div>
+<button type="button" class="mskip" id="mskip">건너뛰기 ↓</button>
+</div>
+</div>
+</section>
+
+<header class="print-only">
+<h1>TRAUMFLUG</h1>
+<p>상명대학교 천문 동아리 · 인스타그램 instagram.com/traumflug_smu · 네이버 카페 cafe.naver.com/traumflug</p>
+</header>
+
+<section class="band about" id="semester" aria-labelledby="about-h">
+<div class="wrap">
+<div class="head rv">
+<div><p class="eye">ACTIVITIES</p><h2 id="about-h">2026년 2학기 활동</h2></div>
+<p>9월 창립 이후 활동 내역</p>
+</div>
+<dl class="stats">
+<div><dt>ACTIVITIES</dt><dd data-count="all">12<span>전체 활동</span></dd></div>
+<div><dt>OBSERVATIONS</dt><dd data-count="observation,visit">05<span>관측·탐방</span></dd></div>
+<div><dt>SEMINARS</dt><dd data-count="seminar,exchange">04<span>세미나·교류</span></dd></div>
+<div><dt>PARTNERS</dt><dd data-count="partners">05<span>교류 기관</span></dd></div>
+</dl>
+<div class="cards" id="cards"></div>
+<div class="golinks"><a class="btn solid" href="#archive">공식 아카이브</a><a class="btn" href="#activities">활동 궤적</a></div>
+</div>
+</section>
+
+<!-- 아래 세 구역(활동 달력, 교류 네트워크, 회칙·운영진)은 소개·활동 궤적 페이지에서 보여 줍니다. 처음에는 숨겨 두어 메인 화면에서 배경 사진을 미리 받지 않습니다 -->
+<section class="band cal" id="calendar" aria-labelledby="cal-h" hidden>
+<div class="wrap">
+<div class="head rv">
+<div><p class="eye">ACTIVITY CALENDAR</p><h2 id="cal-h">활동 달력</h2></div>
+<p>2026년 9~12월. 표시된 날짜를 선택하면 기록을 볼 수 있습니다.</p>
+</div>
+<div class="calbox">
+<div>
+<div class="cbar">
+<h3 id="mlabel" aria-live="polite">2026년 11월</h3>
+<div><button class="nb" id="prev" type="button" aria-label="이전 달">‹</button><button class="nb" id="next" type="button" aria-label="다음 달">›</button></div>
+</div>
+<div class="wk" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+<div class="grid" id="grid"></div>
+<p class="note" id="mnote"></p>
+<p class="note mcredit">MOON IMAGERY <a href="https://svs.gsfc.nasa.gov/5587/" target="_blank" rel="noopener">NASA SVS</a></p>
+</div>
+<article class="detail" id="detail" aria-live="polite"></article>
+</div>
+<ul class="plist" id="plist"></ul>
+</div>
+</section>
+
+<section class="band orbit" id="orbit" aria-labelledby="orbit-h" hidden>
+<div class="wrap">
+<div class="head rv">
+<div><p class="eye">NETWORK</p><h2 id="orbit-h">교류 네트워크</h2></div>
+</div>
+<div class="ow" id="ow">
+<svg id="osvg" aria-hidden="true"></svg>
+<div class="node nA"><i class="star"></i><h3>외부 대학교</h3><ul><li>서강대학교 천문동아리 '별반'</li><li>건국대학교 천문동아리</li><li>연합 천문동아리 '별빛'</li></ul></div>
+<div class="core"><i class="star"></i><b>TRAUMFLUG</b><span>상명대학교 천문 동아리</span></div>
+<div class="node nB"><i class="star"></i><h3>공공 천문대</h3><ul><li>마포365천문대</li><li>노원천문우주과학관</li></ul></div>
+<div class="node nC"><i class="star"></i><h3>세미나</h3><ul><li>외계행성 탐사 후보 선정</li><li>별의 색과 온도</li><li>서강대 빅히스토리 콜로키움</li><li>건국대 천문동아리 세미나</li></ul></div>
+<div class="node nD"><i class="star"></i><h3>별자리 관측</h3><ul><li>인왕산 초소책방 테라스</li><li>Traumflug 정기 관측회</li><li>천문대 망원경 관측</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band docs" id="docs" aria-label="회칙과 운영진" hidden>
+<div class="wrap">
+<details class="rules" id="rules"><summary><h3>동아리 회칙</h3></summary><div class="rules-body"></div></details>
+<div class="fin">
+<h3>회비와 재정</h3>
+<div class="fin-fee"><p class="fee"><span>35,000원</span><small>학기당</small></p><p class="fee-old">기존 부원은 학기당 25,000원</p></div>
+<ul>
+<li>카카오뱅크 모임통장으로 관리하고, 지출 내역을 공개합니다.</li>
+<li>정기 활동 외의 활동은 참여자끼리 따로 정산합니다.</li>
+<li>입부 2주 이내 활동 없이 탈퇴하면 50% 환불, 이후에는 환불하지 않습니다.</li>
+</ul>
+</div>
+<div class="team" id="team"></div>
+</div>
+</section>
+
+<!-- ===== 편집용 데이터 =====
+     아래 JSON 블록 네 개(활동 기록, 시험 기간, 운영진, 회칙)만 고치면 사이트 내용이 바뀝니다.
+     형식이 틀리면 그 데이터만 빠지고 나머지는 그대로 동작하며, 화면 아래에 "편집 확인 필요" 안내가 뜹니다.
+     JSON 규칙: 글자는 큰따옴표로 감싸고, 항목 사이에는 쉼표를 넣되 마지막 항목 뒤에는 넣지 않습니다.
+     활동 기록의 cat: observation(관측), visit(천문대 탐방), seminar(세미나), exchange(교류), club(동아리 운영).
+     메인 화면 숫자는 이 cat으로 자동 집계됩니다(관측·탐방 = observation+visit, 세미나·교류 = seminar+exchange).
+     rank가 있는 기록은 메인 화면 카드에 rank 순서로 나옵니다. -->
+<script type="application/json" id="acts">
+[
+{"date": "2026-09-09", "id": "orientation", "cat": "club", "kind": "정기 모임", "title": "1기 오리엔테이션", "place": "상명대학교 서울캠퍼스", "cal": "img/cal-0909.webp", "text": "Traumflug 1기가 처음 모여 한 학기 관측 계획과 운영 원칙을 함께 정했습니다.", "photos": ["img/cal-0909.webp", "img/g/ot-1.webp", "img/g/ot-2.webp"]},
+{"date": "2026-09-16", "id": "choiso", "cat": "observation", "kind": "별자리 관측", "title": "인왕산 초소책방 별자리 관측", "place": "인왕산 더숲 초소책방", "rank": 3, "img": "img/cal-0916.webp", "cal": "img/cal-0916.webp", "text": "도심 야경을 등진 테라스에서 별자리 앱과 맨눈으로 계절 별자리를 찾았습니다.", "details": "도심에서 찾을 수 있는 별자리를 살펴보고, 별자리 이야기와 퀴즈를 진행했습니다.", "photos": ["img/cal-0916.webp", "img/g/first-main.webp", "img/g/choiso-3.webp", "img/g/choiso-4.webp"]},
+{"date": "2026-09-23", "id": "nodeul", "cat": "club", "kind": "친목", "title": "노들섬 친목 모임", "place": "노들섬", "cal": "img/g/nodeul-main.webp", "text": "노들섬에서 새 학기 부원들과 한강 모임을 열었습니다.", "photos": ["img/g/nodeul-main.webp", "img/g/nodeul-second.webp", "img/g/nodeul-3.webp"]},
+{"date": "2026-09-30", "id": "exoplanet", "cat": "seminar", "kind": "세미나", "title": "외계행성 탐사 후보 선정 세미나", "place": "상명대학교", "rank": 4, "img": "img/sem-0930.webp", "text": "NASA 외계행성 자료로 팀마다 탐사 후보를 고르고, 그 이유를 발표했습니다.", "details": "팀마다 행성의 크기, 질량, 온도와 모항성 조건을 비교했습니다. 관측으로 확인된 값과 모델 추정값, 추가로 필요한 관측을 나누어 발표했습니다.", "photos": ["img/sem-0930.webp", "img/g/seminar-second.webp"]},
+{"date": "2026-11-03", "id": "sogang-colloquium", "cat": "exchange", "kind": "강연 참관", "title": "서강대 빅히스토리 콜로키움 참관", "place": "서강대학교", "rank": 5, "img": "img/colloq.webp", "text": "타 대학에서 열린 우주 강연에 함께 참석했습니다.", "details": "서강대학교에서 열린 빅히스토리 콜로키움에 부원들과 참석했습니다.", "photos": ["img/colloq.webp"]},
+{"date": "2026-11-05", "id": "mapo", "cat": "visit", "kind": "천문대 탐방", "title": "마포365천문대 관측", "place": "마포365천문대", "rank": 1, "img": "img/dome.webp", "text": "천문지도사의 해설로 계절 별자리를 익히고, 망원경으로 천체를 직접 찾아 관측했습니다.", "details": "천문대 옥상에서 굴절망원경으로 천체를 찾고, 성도를 보며 계절 별자리를 익혔습니다.", "photos": ["img/dome.webp", "img/g/mapo-main.webp", "img/g/mapo-second.webp", "img/g/mapo-3.webp", "img/g/mapo-4.webp"]},
+{"date": "2026-11-11", "id": "konkuk-taurus", "cat": "exchange", "kind": "교류", "title": "건국대 TAURUS 공개 세미나 참관", "place": "건국대학교", "text": "건국대학교 천문동아리 TAURUS의 공개 세미나에 참석해 타 대학 동아리와 교류했습니다.", "details": "행사장 스크린과 참가자 단체 사진을 교류 기록으로 남겼습니다.", "photos": ["img/g/exchange-main.webp", "img/g/exchange-second.webp"]},
+{"date": "2026-11-14", "end": "2026-11-15", "id": "gapyeong", "cat": "observation", "kind": "정기 관측회", "title": "Traumflug 정기 관측회", "place": "경기 가평 하이문빌리지", "rank": 2, "img": "img/cal-1114.webp", "cal": "img/cal-1114.webp", "calBy": {"2026-11-15": "stars.webp"}, "text": "1박 2일 동안 '별의 색과 온도' 세미나를 열고, 서울보다 어두운 하늘에서 늦게까지 관측했습니다.", "details": "1박 2일 일정으로 '별의 색과 온도' 세미나와 야간 관측을 진행했습니다. 참가자들이 촬영한 밤하늘 사진을 모았습니다.", "photos": ["img/cal-1114.webp", "stars.webp", "img/g/obs-main.webp", "img/g/obs-second.webp", "img/g/obs-third.webp", "img/g/gap-6.webp", "img/g/gap-7.webp"]},
+{"date": "2026-11-25", "id": "nowon", "cat": "visit", "kind": "천문대 탐방", "title": "노원천문우주과학관 단체 관측", "place": "노원천문우주과학관", "cal": "img/cal-1125.webp", "text": "성인 대상 관측 프로그램에 동아리 단체로 참여했습니다.", "details": "성인 대상 관측 프로그램에 단체로 참여해 천문대 망원경으로 달을 관측했습니다.", "photos": ["img/cal-1125.webp", "img/g/nowon-main.webp", "img/g/nowon-second.webp"]},
+{"date": "2026-11-26", "id": "sogang-byulban", "cat": "exchange", "kind": "교류", "title": "서강대 천문동아리 '별반' 교류", "place": "서강대학교", "cal": "img/cal-1126.webp", "text": "서강대학교 천문동아리 운영진과 만나 두 동아리의 활동을 나누었습니다.", "photos": ["img/cal-1126.webp"]},
+{"date": "2026-12-16", "id": "closing-party", "cat": "club", "kind": "친목", "title": "종강 파티", "place": "볼링장과 식당", "cal": "img/g/party-main.webp", "text": "종강을 기념해 파티를 진행했습니다.", "photos": ["img/g/party-main.webp", "img/g/party-second.webp", "img/g/party-3.webp", "img/g/party-4.webp", "img/g/party-5.webp", "img/g/party-6.webp"]},
+{"date": "2026-12-23", "id": "mapo-revisit", "cat": "visit", "kind": "천문대 탐방", "title": "마포365천문대 재방문", "place": "마포365천문대", "cal": "img/g/mapo2-main.webp", "text": "날씨가 흐려 별을 보기 어려운 날이라, 별자리 이론 강의와 망원경 실습 위주로 진행했습니다.", "details": "천문대 강의실에서 별자리가 생겨난 과정과 계절 별자리를 배우고, 옥상에서 굴절망원경 사용법을 실습했습니다. 돔 관측실에서는 천문대의 주 망원경을 둘러보았습니다.", "photos": ["img/g/mapo2-main.webp", "img/g/mapo2-second.webp", "img/g/mapo2-3.webp", "img/g/mapo2-4.webp", "img/g/mapo2-5.webp"]}
+]
+</script>
+<!-- 시험 기간: 달력 칸이 구름으로 덮입니다. prep = 시험 전 주, exam = 시험 주(날짜는 "YYYY-MM-DD"), after = 시험 주 예보의 마지막 문장 -->
+<script type="application/json" id="exams">
+[
+{"name": "중간고사", "prep": ["2026-10-13", "2026-10-19"], "exam": ["2026-10-20", "2026-10-26"], "after": "전선은 26일에 물러갔고, 11월 5일 마포365천문대 관측부터 하늘이 다시 열렸습니다."},
+{"name": "기말고사", "prep": ["2026-12-01", "2026-12-07"], "exam": ["2026-12-08", "2026-12-14"], "after": "전선은 14일에 물러갔고, 16일 종강 파티부터 하늘이 다시 열렸습니다."}
+]
+</script>
+<!-- 운영진: contact = 연락처 메일. gens의 마지막 기수가 궤도와 칸에, 그 앞 기수는 '역대 운영진' 표에 나옵니다.
+     duty는 이름표를 눌렀을 때 가운데에 뜨는 맡은 임무로, 키워드를 " · "로 구분합니다. major와 duty는 없어도 됩니다 -->
+<script type="application/json" id="team-data">
+{
+"contact": "traumflug423@gmail.com",
+"gens": [
+{"gen": "1기 · 2026", "members": [
+  {"role": "회장", "name": "이동협"},
+  {"role": "부회장", "name": "한호택"},
+  {"role": "기획부장", "name": "강수현"},
+  {"role": "관측부장", "name": "공석"},
+  {"role": "홍보부장", "name": "조건희"},
+  {"role": "회계", "name": "고석규"},
+  {"role": "회계", "name": "김호경"},
+  {"role": "기획부원", "name": "바네사"}
+]},
+{"gen": "2기 · 2027", "members": [
+  {"role": "회장", "name": "이동협", "major": "음악학부 · 23", "duty": "운영 총괄 · 대외 창구 · 공식 행사 진행"},
+  {"role": "부회장", "name": "한호택", "major": "휴먼AI공학전공 · 20", "duty": "출석 관리 · 운영 총괄 보조 · 회장 대행"},
+  {"role": "기획부장", "name": "강수현", "major": "지적재산권전공 · 25", "duty": "일정 수립 · 행사 기획 · 현장 진행"},
+  {"role": "기획부원", "name": "바네사", "major": "의류학과 · 25", "duty": "행사 준비 · 현장 지원"},
+  {"role": "관측부장", "name": "서채은", "major": "전기공학전공 · 25", "duty": "관측 대상 선정 · 망원경 운용 · 관측 전 세미나에서 관측 프로그램 운영"},
+  {"role": "관측부원", "name": "조한찬", "major": "화공신소재학과 · 26", "duty": "관측부장 보조 · 망원경 설치 · 관측회 지원"},
+  {"role": "홍보부장", "name": "강주연", "major": "융합경영학과 · 26", "duty": "인스타그램 · 카드뉴스 · 모집 홍보물"},
+  {"role": "회계", "name": "고석규", "major": "빅데이터융합학과 · 23", "duty": "회비 관리 · 장부 기록 · 학기 말 결산"}
+]}
+]
+}
+</script>
+<!-- 동아리 회칙: 소개 페이지 '동아리 회칙' 칸에 나옵니다. chapters = 장, articles = 조. 목록이 있는 조는 text 대신 items를 쓰고, 하위 항목은 sub에 적습니다 -->
+<script type="application/json" id="rules-data">
+{
+"chapters": [
+{"name": "제1장 총칙", "articles": [
+  {"no": "제1조", "title": "명칭", "text": "본 회는 천문 동아리 'Traumflug(트라움플루크)'라 칭한다."},
+  {"no": "제2조", "title": "목적", "text": "본 회는 \"꿈을 향해 날다\"라는 의미를 바탕으로, 학술 및 콘텐츠를 결합하여 우주·항공·천문학을 탐구하고 교류하는 것을 목적으로 한다."},
+  {"no": "제3조", "title": "소속", "text": "본 회는 상명대학교 서울캠퍼스를 기점으로 운영한다."}
+]},
+{"name": "제2장 회원", "articles": [
+  {"no": "제4조", "title": "자격", "text": "본 회의 목적에 동의하고 가입 절차를 완료한 상명대학교 재학생으로 구성한다."},
+  {"no": "제5조", "title": "권리와 의무", "text": "회원은 정기 세션 및 행사에 참여할 권리를 가지며, 회비 납부 및 회칙 준수의 의무를 진다."}
+]},
+{"name": "제3장 임원 및 조직", "articles": [
+  {"no": "제6조", "title": "임원 구성", "text": "본 회는 회장을 두며, 부회장, 회계, 기획부장, 관측부장, 홍보부장을 둔다."},
+  {"no": "제7조", "title": "임원의 역할", "items": [{"text": "회장: 대외 협력 및 지도교수 자문, 장소 협조, 프로그램 총괄 진행"}, {"text": "부회장: 출석 및 활동 기록 피드백, 대외 협력 등 관리"}, {"text": "회계: 회비 사용·관리, 카카오뱅크 모임통장 및 회계장부 운영, 관측 장비 관리"}, {"text": "기획부장: OT, 관측회, MT, 종강총회 등 프로그램 기획"}, {"text": "관측부장: 관측 장비 관리, 활동별 관측 천체와 관측 일지, 관측 관련 계획 관리", "sub": ["관측 부원: 관측부장 보조, 천문 현상 및 세미나 지원"]}, {"text": "홍보부장: SNS 운영, 모집 관리 및 활동 기록 작성"}]}
+]},
+{"name": "제4장 재정 및 회계", "articles": [
+  {"no": "제8조", "title": "회비", "text": "정기 회비는 학기당 35,000원으로 한다. 기존 부원의 경우 25,000원으로 진행한다."},
+  {"no": "제9조", "title": "투명성", "text": "카카오뱅크 모임통장을 사용하며, 지출 발생 후 영수증과 증빙 내역을 공개한다."},
+  {"no": "제10조", "title": "환불 규정", "text": "입부 후 2주 이내에 활동 없이 탈퇴하면 회비의 50%를 환불하며, 그 외에는 환불하지 않는다."},
+  {"no": "제11조", "title": "특별 행사", "text": "MT, 야외 관측 등 대형 오프라인 행사 비용은 참여자 1/N로 별도 정산한다."}
+]},
+{"name": "부칙", "articles": [
+  {"no": "제1조", "title": "시행일", "text": "본 회칙은 의결된 날부터 즉시 시행한다."},
+  {"no": "제2조", "title": "기타 규정", "text": "본 회칙에 명시되지 않은 사항은 상명대학교 학칙 및 관례에 따른다."}
+]}
+]
+}
+</script>
+<script>
+/* 위 편집용 데이터를 읽습니다. 형식이 틀린 데이터는 건너뛰고, 화면 아래에 안내를 띄웁니다 */
+const SITEDATA=(()=>{
+const NAMES={acts:'활동 기록',exams:'시험 기간',team:'운영진','team-data':'운영진','rules-data':'회칙'},seen=new Set,DAY=/^\d{4}-\d{2}-\d{2}$/;
+const err=(id,why)=>{console.error(`[${id}] ${why}`);seen.add(NAMES[id]||id);
+ let bar=document.querySelector('.data-err');if(!bar){bar=document.createElement('div');bar.className='data-err';bar.setAttribute('role','alert');document.body.append(bar)}
+ bar.textContent=`편집 확인 필요: ${[...seen].join(', ')} 데이터의 형식이 맞지 않아 그 부분을 건너뛰었습니다. 쉼표, 따옴표, 괄호를 확인해 주세요.`};
+const read=(id,fb)=>{const el=document.getElementById(id);if(!el)return fb;try{return JSON.parse(el.textContent)}catch(e){err(id,'JSON 형식 오류: '+e.message);return fb}};
+const keep=(id,list,ok,what)=>{if(!Array.isArray(list)){err(id,'목록([ ]) 형식이 아닙니다');return[]}const r=list.filter(x=>{try{return !!ok(x)}catch(e){return false}});
+ if(r.length<list.length)err(id,`${what} 항목 ${list.length-r.length}개를 건너뜁니다`);return r};
+const pair=r=>Array.isArray(r)&&r.length===2&&DAY.test(r[0])&&DAY.test(r[1])&&r[0]<=r[1];
+let team=null;const T=()=>team||(team=read('team-data',{})||{});
+return {err,
+ acts:()=>keep('acts',read('acts',[]),x=>DAY.test(x.date)&&(!x.end||DAY.test(x.end))&&typeof x.title==='string'&&x.title,'날짜나 제목이 빠진'),
+ exams:()=>keep('exams',read('exams',[]),x=>typeof x.name==='string'&&pair(x.prep)&&pair(x.exam),'이름이나 날짜가 맞지 않는'),
+ team:()=>keep('team',T().gens||[],g=>typeof g.gen==='string'&&Array.isArray(g.members),'기수 형식이 맞지 않는').map(g=>({gen:g.gen,members:keep('team',g.members,m=>typeof m.role==='string'&&typeof m.name==='string','직책이나 이름이 빠진')})).filter(g=>g.members.length),
+ rules:()=>{const r=read('rules-data',null);if(!r)return null;const ch=keep('rules-data',r.chapters,c=>typeof c.name==='string'&&Array.isArray(c.articles),'장 형식이 맞지 않는');return ch.map(c=>({name:c.name,articles:keep('rules-data',c.articles,a=>typeof a.no==='string'&&typeof a.title==='string'&&(typeof a.text==='string'||Array.isArray(a.items)),'조 형식이 맞지 않는')}))},
+ contact:()=>{const c=T().contact;return typeof c==='string'&&c.includes('@')?c:'traumflug423@gmail.com'}};
+})();
+</script>
+<script>
+/* 동아리 회칙 그리기: 데이터가 없거나 틀리면 칸 자체를 숨깁니다 */
+(()=>{const box=document.getElementById('rules');if(!box)return;
+try{const ch=SITEDATA.rules();if(!ch||!ch.length){box.hidden=true;return}
+ const e=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ box.querySelector('.rules-body').innerHTML=ch.map(c=>`<section><h4>${e(c.name)}</h4>${c.articles.map(a=>a.items
+  ?`<p><b>${e(a.no)} (${e(a.title)})</b></p><ol>${a.items.map(i=>`<li>${e(i.text||i)}${Array.isArray(i.sub)?`<ul>${i.sub.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`:''}</li>`).join('')}</ol>`
+  :`<p><b>${e(a.no)} (${e(a.title)})</b>${e(a.text)}</p>`).join('')}</section>`).join('');
+}catch(err){box.hidden=true;SITEDATA.err('rules-data','회칙을 그리는 중 오류: '+err.message)}})();
+</script>
+
+
+<section class="band refs" id="refs" aria-labelledby="refs-h">
+<div class="wrap">
+<div class="head rv">
+<div><p class="eye">REFERENCES</p><h2 id="refs-h">참고 기관</h2></div>
+<p>세미나 자료와 관측 계획에 쓰는 기관, 매체, 논문 데이터베이스입니다.</p>
+</div>
+<ul class="rlist">
+<li><a href="https://astro.kasi.re.kr/" target="_blank" rel="noopener"><b>한국천문연구원</b><span>코스모스 허브 · 월별 천문현상과 일출·일몰</span></a></li>
+<li><a href="https://www.kasa.go.kr/" target="_blank" rel="noopener"><b>우주항공청</b><span>국내 우주 정책과 탐사</span></a></li>
+<li><a href="https://science.nasa.gov/" target="_blank" rel="noopener"><b>NASA</b><span>세미나 자료, 달 이미지 출처</span></a></li>
+<li><a href="https://www.esa.int/" target="_blank" rel="noopener"><b>ESA</b><span>유럽 우주망원경과 탐사</span></a></li>
+<li><a href="https://global.jaxa.jp/" target="_blank" rel="noopener"><b>JAXA</b><span>일본 우주 탐사 소식</span></a></li>
+<li><a href="https://www.eso.org/" target="_blank" rel="noopener"><b>ESO</b><span>첫 화면 은하수 사진 출처</span></a></li>
+<li><a href="https://www.mpia.de/" target="_blank" rel="noopener"><b>막스플랑크 연구소</b><span>독일 천문학연구소(MPIA)</span></a></li>
+<li><a href="https://www.spektrum.de/astronomie" target="_blank" rel="noopener"><b lang="de">Spektrum</b><span>독일 과학 잡지의 천문 기사</span></a></li>
+<li><a href="https://arxiv.org/list/astro-ph/recent" target="_blank" rel="noopener"><b>arXiv astro-ph</b><span>천체물리 논문 사전 공개</span></a></li>
+<li><a href="https://ui.adsabs.harvard.edu/" target="_blank" rel="noopener"><b>NASA ADS</b><span>천문학 논문 검색</span></a></li>
+<li><a href="https://journals.aas.org/astrophysical-journal/" target="_blank" rel="noopener"><b>ApJ</b><span>미국천문학회 천체물리 학술지</span></a></li>
+<li><a href="https://www.aanda.org/" target="_blank" rel="noopener"><b>A&amp;A</b><span>유럽 천문학·천체물리 학술지</span></a></li>
+</ul>
+</div>
+</section>
+
+<section class="close" aria-label="마무리">
+<div class="fig" id="cfig"><canvas id="csky" aria-hidden="true"></canvas><div class="twk" id="ctw" aria-hidden="true"></div></div>
+<div class="ground" id="cground"><img src="img/closing-people.webp" alt="옥상에 망원경을 세우고 밤하늘을 기다리는 부원들의 뒷모습" loading="lazy" decoding="async"></div>
+<div class="inner">
+<div>
+<p class="rec-eye eye">2027 RECRUITMENT</p>
+<h3>Traumflug<br>2기 부원 모집</h3>
+<p>상시 모집 중입니다. 지원 방법과 관측 공지는 인스타그램에 올립니다. 활동 기록 원문은 네이버 카페에 있습니다.</p>
+<div class="links">
+<a class="btn solid" href="https://www.instagram.com/traumflug_smu/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>인스타그램 @traumflug_smu</a>
+<a class="btn" href="https://cafe.naver.com/traumflug" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>네이버 카페 cafe.naver.com/traumflug</a>
+<a class="btn" href="#recruit">모집 안내</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<div id="pages" role="main" hidden></div>
+<div id="stash" hidden></div>
+<footer class="foot"><span class="fid"><a class="smu" href="https://www.smu.ac.kr/" target="_blank" rel="noopener"><img src="img/smu-logo-white.png" alt="상명대학교" width="58" height="49" loading="lazy"></a><span>Traumflug · <a href="https://www.smu.ac.kr/" target="_blank" rel="noopener">상명대학교</a> 천문 동아리</span></span><details class="fcred"><summary>사진·이미지 출처</summary><ul>
+<li><b>활동 사진</b><span>Traumflug 활동 기록</span></li>
+<li><b>렌즈 이미지</b><span><a href="https://www.eso.org/public/images/potw1613a/" target="_blank" rel="noopener">ESO/Luis Calçada/Herbert Zodet</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, 편집</span></li>
+<li><b>달 이미지</b><span><a href="https://svs.gsfc.nasa.gov/5587/" target="_blank" rel="noopener">NASA SVS</a></span></li>
+<li><b>페이지 상단 이미지</b><span><a href="https://unsplash.com/ko/%EC%82%AC%EC%A7%84/%EC%9A%B0%EC%A3%BC-%EA%B3%B5%EA%B0%84-%EC%82%AC%EC%A7%84-Q1p7bh3SHj8" target="_blank" rel="noopener">NASA/Unsplash</a></span></li>
+<li><b>교류 네트워크 배경</b><span>NASA · ISS073-E-0516005</span></li>
+</ul></details></footer>
+
+<script>
+/* 휴대폰은 700px 버전, 넓은 화면은 원본을 받도록 */
+const SMALL=new Set(["img/g/mapo2-main.webp", "img/g/mapo2-second.webp", "img/g/mapo2-3.webp", "img/g/mapo2-4.webp", "img/g/mapo2-5.webp", "img/g/party-main.webp", "img/g/party-second.webp", "img/g/party-3.webp", "img/g/party-4.webp", "img/g/party-5.webp", "img/g/party-6.webp", "img/cal-0909.webp", "img/cal-0916.webp", "img/cal-1114.webp", "img/cal-1125.webp", "img/cal-1126.webp", "img/colloq.webp", "img/dome.webp", "img/g/choiso-3.webp", "img/g/choiso-4.webp", "img/g/exchange-main.webp", "img/g/exchange-second.webp", "img/g/first-main.webp", "img/g/gap-6.webp", "img/g/gap-7.webp", "img/g/mapo-3.webp", "img/g/mapo-4.webp", "img/g/mapo-main.webp", "img/g/mapo-second.webp", "img/g/nodeul-3.webp", "img/g/nodeul-main.webp", "img/g/nodeul-second.webp", "img/g/nowon-main.webp", "img/g/nowon-second.webp", "img/g/obs-main.webp", "img/g/obs-second.webp", "img/g/obs-third.webp", "img/g/ot-1.webp", "img/g/ot-2.webp", "img/g/seminar-second.webp", "img/sem-0930.webp", "stars.webp"]);
+const ss=(src,sizes)=>SMALL.has(src)?` srcset="${src.replace(/\.webp$/,'-s.webp')} 700w, ${src} 1400w" sizes="${sizes}"`:'';
+
+/* 모바일 스크롤 연출: 렌즈 → 문장 → 렌즈 속 활동 4개 → 유성 → 북두칠성 → 배경 별 */
+{
+const root=document.documentElement,hero=document.getElementById('hero'),pin=hero.querySelector('.pin');
+const scope=hero.querySelector('.scope'),ms=document.getElementById('ms'),mq=document.getElementById('mq'),bg=document.getElementById('mbg'),bgi=bg.querySelector('img');
+const box=document.getElementById('mscope'),lens=[...box.children],caps=[...ms.querySelectorAll('.mcap')];
+const dark=document.getElementById('mdark'),cv=document.getElementById('msky'),cx=cv.getContext('2d'),rec=document.getElementById('mrec'),ground=ms.querySelector('.mground'),skip=document.getElementById('mskip');
+const MOB=matchMedia('(max-width:820px)');
+const cl=t=>Math.min(1,Math.max(0,t)),seg=(q,a,b)=>{const t=cl((q-a)/(b-a));return t*t*(3-2*t)},lin=(q,a,b)=>cl((q-a)/(b-a));
+/* 큰곰자리 주요 별: [적경(시), 적위(도), 밝기 반지름] — 북두칠성 7개가 앞쪽 */
+const S={
+dubhe:[11.062,61.75,2.3],merak:[11.031,56.38,2.1],phecda:[11.897,53.69,2.0],megrez:[12.257,57.03,1.6],alioth:[12.900,55.96,2.3],mizar:[13.399,54.93,2.1],alkaid:[13.792,49.31,2.2],
+h23:[9.525,63.06,1.4],omi:[8.504,60.72,1.6],ups:[9.849,59.04,1.4],the:[9.548,51.68,1.6],iot:[8.987,48.04,1.6],kap:[9.060,47.16,1.4],
+chi:[11.768,47.78,1.5],psi:[11.161,44.50,1.5],lam:[10.285,42.91,1.4],mu:[10.372,41.50,1.6],nu:[11.308,33.09,1.5],xi:[11.303,31.53,1.4]};
+const DIPPER=['dubhe','merak','phecda','megrez','alioth','mizar','alkaid'];
+const DLINE=[['alkaid','mizar'],['mizar','alioth'],['alioth','megrez'],['megrez','phecda'],['phecda','merak'],['merak','dubhe'],['dubhe','megrez']];
+/* 북두칠성 밖의 큰곰자리 별은 그리지 않고, 북두칠성의 크기와 자리를 잡는 데만 씀 */
+/* 활동 4개 → 유성이 떨어질 별 */
+const LAND=['dubhe','merak','megrez','alkaid'];
+/* 시간표: 연출 구간(600vh)을 기준으로 한 vh 단위. 활동 4개는 이전과 같은 속도,
+   마지막 유성 뒤 북두칠성·큰곰자리 구간만 1.5배로 늘림 */
+const TOT=830,BGDIM=.62; /* 문장 뒤 배경을 활동 구간에서 얼마나 어둡게 할지 (0 그대로 ~ 1 완전 검정) */
+const T=[
+{show:[286,314],cap:[308.4,325.2],out:[358.8,375.6],fall:[370,409.2]},
+{show:[386.8,414.8],cap:[409.2,426],out:[459.6,476.4],fall:[470.8,510]},
+{show:[487.6,515.6],cap:[510,526.8],out:[560.4,577.2],fall:[571.6,610.8]},
+{show:[588.4,616.4],cap:[610.8,627.6],out:[661.2,678],fall:[672.4,706]}];
+/* 모바일 건너뛰기 버튼: true면 첫 화면부터 보임, false면 예전처럼 스크롤을 시작한 뒤 보임 */
+const SKIP_EARLY=true;
+const SKY={rest:[694.8,722.8],dline:[706,748],ground:[714.4,773.2],rec:[731.2,773.2],field:[750,822],skip:700.4};
+let W=0,H=0,C=[0,0],R=0,dpr=1,last=-1,prevQ=-1,P={},FIELD=[];
+const project=()=>{
+/* 별자리 자리: 모집 문구 아래 ~ 실루엣 위 */
+const pr=pin.getBoundingClientRect(),rb=rec.getBoundingClientRect(),cb=caps[0].getBoundingClientRect(),gh=ground.getBoundingClientRect().height;
+const top=Math.max(rb.bottom,cb.bottom)-pr.top+18,bot=H-gh*.55-10;
+/* 접평면(그노몬) 투영: 북쪽 위, 동쪽 왼쪽 */
+const rad=Math.PI/180,a0=11.1*15*rad,d0=50*rad,pts={};
+for(const n in S){const a=S[n][0]*15*rad,d=S[n][1]*rad,c=Math.sin(d0)*Math.sin(d)+Math.cos(d0)*Math.cos(d)*Math.cos(a-a0);
+pts[n]=[-Math.cos(d)*Math.sin(a-a0)/c,-(Math.cos(d0)*Math.sin(d)-Math.sin(d0)*Math.cos(d)*Math.cos(a-a0))/c]}
+const xs=Object.values(pts).map(p=>p[0]),ys=Object.values(pts).map(p=>p[1]);
+const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+const sc=Math.min(W*.86/(x1-x0),Math.max(60,bot-top)/(y1-y0));
+const ox=(W-(x1-x0)*sc)/2,oy=top+(Math.max(60,bot-top)-(y1-y0)*sc)/2;
+P={};for(const n in pts)P[n]=[ox+(pts[n][0]-x0)*sc,oy+(pts[n][1]-y0)*sc];
+/* 곰 몸통을 그리지 않으므로 크기는 그대로 두고 북두칠성만 가운데로 옮김 */
+{const dx=DIPPER.map(k=>P[k][0]),dy=DIPPER.map(k=>P[k][1]);
+const mx=W/2-(Math.min(...dx)+Math.max(...dx))/2,my=(top+Math.max(top+60,bot))/2-(Math.min(...dy)+Math.max(...dy))/2;
+for(const k in P)P[k]=[P[k][0]+mx,P[k][1]+my];}
+/* 배경 별: 고정된 난수로 매번 같은 자리. 모집 문구 뒤는 더 흐리게, 북두칠성 별 바로 옆은 비움 */
+let rs=20261209;const rnd=()=>(rs=rs*16807%2147483647)/2147483647;
+const n=Math.round(W*H/4200),y0f=76,y1f=H-gh*.5,box=[rb.left-pr.left-12,rb.right-pr.left+12,rb.top-pr.top-12,rb.bottom-pr.top+12];
+const [f0,f1]=SKY.field;FIELD=[];
+for(let i=0;i<n*4&&FIELD.length<n;i++){
+const x=rnd()*W,y=y0f+rnd()*(y1f-y0f),m=rnd(),a=.16+rnd()*.4,t=f0+rnd()*(f1-f0-16);
+if(DIPPER.some(k=>Math.hypot(P[k][0]-x,P[k][1]-y)<16))continue;
+const behind=x>box[0]&&x<box[1]&&y>box[2]&&y<box[3];
+FIELD.push([x,y,.45+m*m*.85,behind?a*.4:a,t]);
+}
+};
+const layout=()=>{
+if(!MOB.matches)return;
+const pr=pin.getBoundingClientRect(),sr=scope.getBoundingClientRect();
+if(!pr.width||!pr.height||!sr.width){W=0;return}
+W=pr.width;H=pr.height;
+const s0=parseFloat(getComputedStyle(root).getPropertyValue('--s0'))||1;
+R=sr.width/s0;C=[sr.left-pr.left+sr.width/2,sr.top-pr.top+sr.height/2];
+Object.assign(box.style,{left:(C[0]-R/2)+'px',top:(C[1]-R/2)+'px',width:R+'px',height:R+'px'});
+caps.forEach(c=>c.style.top=(C[1]+R/2+26)+'px');
+mq.style.top=(C[1]+R*.55/2+30)+'px';
+dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+project();
+last=-1;draw(window.__qv||0);
+};
+const star=(x,y,r,a)=>{if(a<=0)return;cx.globalAlpha=a;cx.fillStyle='#fff';cx.shadowColor='rgba(255,255,255,.9)';cx.shadowBlur=r*5;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.shadowBlur=0};
+const lines=(list,f,alpha)=>{
+if(f<=0)return;cx.globalAlpha=alpha;cx.strokeStyle='#d9d9d9';cx.lineWidth=1;
+const n=list.length,t=f*n;
+list.forEach(([a,b],i)=>{const k=cl(t-i);if(k<=0)return;const [x1,y1]=P[a],[x2,y2]=P[b];cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x1+(x2-x1)*k,y1+(y2-y1)*k);cx.stroke()});
+};
+const draw=q=>{
+if(!W||!H)return;
+const u=q*TOT;
+cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+/* 유성 4개 */
+T.forEach((t,i)=>{
+const f=lin(u,t.fall[0],t.fall[1]);if(f<=0)return;
+const n=LAND[i],[tx,ty]=P[n],r=S[n][2];
+if(f<1){
+const e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
+const hx=C[0]+(tx-C[0])*e,hy=C[1]+(ty-C[1])*e;
+const dx=tx-C[0],dy=ty-C[1],d=Math.hypot(dx,dy)||1,tl=Math.min(d*e,Math.sin(Math.PI*f)*H*.22),ux=dx/d,uy=dy/d;
+const g=cx.createLinearGradient(hx,hy,hx-ux*tl,hy-uy*tl);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');
+cx.globalAlpha=1;cx.strokeStyle=g;cx.lineWidth=2;cx.lineCap='round';cx.beginPath();cx.moveTo(hx,hy);cx.lineTo(hx-ux*tl,hy-uy*tl);cx.stroke();
+star(hx,hy,2.6,1);
+}else star(tx,ty,r,1);
+});
+/* 북두칠성: 나머지 별 3개 + 선 */
+const da=seg(u,...SKY.rest);
+DIPPER.filter(n=>!LAND.includes(n)).forEach(n=>star(P[n][0],P[n][1],S[n][2],da));
+lines(DLINE,lin(u,...SKY.dline),.7);
+/* 배경 별: 스크롤 끝으로 갈수록 하나씩 은은하게 */
+if(u>SKY.field[0]){cx.fillStyle='#fff';
+for(const [x,y,r,a,t] of FIELD){const k=seg(u,t,t+16);if(k<=0)continue;cx.globalAlpha=a*k;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}}
+cx.globalAlpha=1;
+};
+window.__ms=q=>{
+window.__qv=q;
+if(!MOB.matches)return;
+if(q>0&&!lens.loaded){lens.loaded=1;lens.forEach(f=>{const i=f.querySelector('img');i.src=i.dataset.src})}
+if(!W){layout();prevQ=-1}
+/* 연출이 끝난 뒤처럼 값이 그대로면 스타일을 다시 쓰지 않음 */
+if(q===prevQ)return;prevQ=q;
+const u=q*TOT;
+const qx=seg(u,0,22.4);window.__qx=qx;
+root.style.setProperty('--qx',qx.toFixed(4));
+root.style.setProperty('--s0',(1-.45*seg(u,0,33.6)).toFixed(4));
+root.style.setProperty('--o0',(1-seg(u,286,302.8)).toFixed(4));
+dark.style.opacity=seg(u,16.8,56).toFixed(3);
+bg.style.opacity=(seg(u,11.2,28)*(1-BGDIM*seg(u,280.4,297.2))).toFixed(3);
+/* 문장 구간 여운: 배경이 아주 천천히 다가오며 위로 흐름 */
+{const k=lin(u,28,280.4);bgi.style.transform=`translateY(${(-4*k).toFixed(2)}%) scale(${(1.06+.14*k).toFixed(4)})`;mq.style.marginTop=`${(-24*k).toFixed(1)}px`;}
+mq.style.opacity=(seg(u,16.8,33.6)*(1-seg(u,280.4,291.6))).toFixed(3);
+T.forEach((t,i)=>{
+const show=seg(u,t.show[0],t.show[1]),out=seg(u,t.out[0],t.out[1]);
+const sc=(i===0?.55+.45*show:show)*(1-out);
+lens[i].style.transform=`scale(${sc.toFixed(4)})`;
+lens[i].style.opacity=(show*(1-seg(u,t.out[1]-5.6,t.out[1]))).toFixed(3);
+lens[i].style.setProperty('--w',(out*.85).toFixed(3));
+caps[i].style.opacity=(seg(u,t.cap[0],t.cap[1])*(1-seg(u,t.out[0],t.out[0]+11.2))).toFixed(3);
+});
+const rv=seg(u,...SKY.rec);
+rec.style.opacity=rv.toFixed(3);rec.style.transform=`translateY(${(16*(1-rv)).toFixed(1)}px)`;rec.classList.toggle('on',rv>.5);
+ground.style.opacity=(seg(u,...SKY.ground)*.9).toFixed(3);
+skip.classList.toggle('on',(SKIP_EARLY||u>11.2)&&u<SKY.skip);
+if(Math.abs(q-last)>.0005){last=q;draw(q)}
+};
+skip.addEventListener('click',()=>{const r=hero.getBoundingClientRect();scrollTo({top:scrollY+r.bottom-innerHeight,behavior:'auto'})});
+addEventListener('resize',()=>{W=0;layout()});
+MOB.addEventListener?.('change',()=>{W=0;layout();dispatchEvent(new Event('scroll'))});
+ground.querySelector('img').addEventListener('load',()=>{W=0;layout()});
+requestAnimationFrame(()=>{layout();dispatchEvent(new Event('scroll'))});
+}
+</script>
+<script>
+{
+const root=document.documentElement;
+const hero=document.getElementById('hero');
+const c3=document.getElementById('c3');
+const seg=(p,a,b)=>{const t=Math.min(1,Math.max(0,(p-a)/(b-a)));return t*t*(3-2*t)};
+const prevP={};
+const setP=p=>{
+const v={p,a:seg(p,0,.22),b:seg(p,.16,.34),c:seg(p,.42,.6),d:seg(p,.56,.76),e:seg(p,.8,.92)};
+for(const k in v){const t=v[k].toFixed(4);if(prevP[k]!==t){prevP[k]=t;root.style.setProperty('--'+k,t)}}
+c3.classList.toggle('on',v.e>.5&&!(window.__qx>.5));
+};
+/* 하위 페이지(메인 화면이 숨겨진 상태)에서는 첫 화면 연출을 계산하지 않음 */
+const shown=()=>hero.getClientRects().length>0;
+let auto=false,t0=0,ticking=false;
+const MOB=matchMedia('(max-width:820px)');
+const fromScroll=()=>{
+ticking=false;if(auto||!shown())return;
+const r=hero.getBoundingClientRect();
+const span=r.height-innerHeight;
+if(MOB.matches&&window.__ms){
+const base=Math.min(span,innerHeight*2.4),sc=Math.max(0,-r.top);
+setP(Math.min(1,sc/base));
+window.__ms(span>base?Math.min(1,Math.max(0,(sc-base)/(span-base))):0);
+}else{
+setP(span>0?Math.min(1,Math.max(0,-r.top/span)):0);
+if(window.__ms)window.__ms(0);
+}
+};
+const loop=t=>{
+if(!auto)return;
+if(!t0)t0=t;
+const k=((t-t0)/16000)%1.25;
+setP(Math.min(1,k));
+requestAnimationFrame(loop);
+};
+const check=()=>{
+const on=shown(),scrollable=document.documentElement.scrollHeight-innerHeight>innerHeight*1.5;
+if(on&&!scrollable&&!auto){auto=true;t0=0;requestAnimationFrame(loop)}
+else if(auto&&(scrollable||!on)){auto=false;fromScroll()}
+else if(!auto)fromScroll();
+};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(fromScroll)}},{passive:true});
+addEventListener('resize',check);
+check();
+setTimeout(check,600);
+
+{
+// 마지막 화면의 북쪽 하늘: 실제 적경·적위, 겉보기 등급, 색지수(B-V)로 그린다.
+const sec=document.querySelector('.close');
+const fig=document.getElementById('cfig');
+const cv=document.getElementById('csky');
+const tw=document.getElementById('ctw');
+const ground=document.getElementById('cground');
+const gimg=ground.querySelector('img');
+const ctx=cv.getContext('2d');
+const H2R=Math.PI/12,D2R=Math.PI/180;
+// [적경(시), 적위(도), 겉보기 등급, B-V]
+const S={
+dubhe:[11.0621,61.751,1.79,1.07],merak:[11.0307,56.383,2.37,-0.02],phecda:[11.8972,53.695,2.44,0.00],
+megrez:[12.2571,57.033,3.31,0.08],alioth:[12.9005,55.960,1.77,-0.02],mizar:[13.3988,54.925,2.27,0.02],
+alkaid:[13.7923,49.313,1.86,-0.19],
+caph:[0.1530,59.150,2.27,0.34],schedar:[0.6751,56.537,2.24,1.17],gcas:[0.9451,60.717,2.15,-0.15],
+ruchbah:[1.4303,60.235,2.68,0.13],segin:[1.9066,63.670,3.35,-0.15],
+polaris:[2.5303,89.264,1.98,0.60]
+};
+const STARS=Object.keys(S);
+const LINES=[['dubhe','merak'],['merak','phecda'],['phecda','megrez'],['megrez','dubhe'],['megrez','alioth'],['alioth','mizar'],['mizar','alkaid'],
+['caph','schedar'],['schedar','gcas'],['gcas','ruchbah'],['ruchbah','segin']];
+const C0=[19.2,90];
+// 심사 투영(gnomonic), 하늘을 올려다본 방향(동쪽이 왼쪽)
+const proj=(ra,dec)=>{const a=ra*H2R,d=dec*D2R,a0=C0[0]*H2R,d0=C0[1]*D2R;
+const cosc=Math.sin(d0)*Math.sin(d)+Math.cos(d0)*Math.cos(d)*Math.cos(a-a0);
+const xi=Math.cos(d)*Math.sin(a-a0)/cosc;
+const eta=(Math.cos(d0)*Math.sin(d)-Math.sin(d0)*Math.cos(d)*Math.cos(a-a0))/cosc;
+return[-xi,-eta]};
+const RAW={};let bx0=1e9,by0=1e9,bx1=-1e9,by1=-1e9;
+for(const k of STARS){const p=proj(S[k][0],S[k][1]);RAW[k]=p;bx0=Math.min(bx0,p[0]);bx1=Math.max(bx1,p[0]);by0=Math.min(by0,p[1]);by1=Math.max(by1,p[1])}
+const lerp=(a,b,t)=>a+(b-a)*t;
+const colorOf=bv=>{const st=[[-0.3,[155,178,255]],[0,[202,216,255]],[0.4,[248,247,255]],[0.8,[255,236,214]],[1.2,[255,210,161]],[1.9,[255,176,110]]];
+if(bv<=st[0][0])return st[0][1];
+for(let i=1;i<st.length;i++)if(bv<=st[i][0]){const t=(bv-st[i-1][0])/(st[i][0]-st[i-1][0]);return st[i-1][1].map((v,j)=>Math.round(lerp(v,st[i][1][j],t)))}
+return st[st.length-1][1]};
+const star=(x,y,V,bv,k)=>{const c=colorOf(bv).join(',');const core=Math.max(.7,3-.62*V)*k,halo=core*6;
+let g=ctx.createRadialGradient(x,y,0,x,y,halo);g.addColorStop(0,`rgba(${c},.55)`);g.addColorStop(.18,`rgba(${c},.18)`);g.addColorStop(1,`rgba(${c},0)`);
+ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,halo,0,7);ctx.fill();
+g=ctx.createRadialGradient(x,y,0,x,y,core);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.5,`rgba(${c},.95)`);g.addColorStop(1,`rgba(${c},0)`);
+ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,core,0,7);ctx.fill()};
+const line=(a,b,gap,dash)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);if(L<gap*2)return;const ux=dx/L,uy=dy/L;
+ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(a[0]+ux*gap,a[1]+uy*gap);ctx.lineTo(b[0]-ux*gap,b[1]-uy*gap);ctx.stroke();ctx.setLineDash([])};
+const label=(t,x,y,k,align,col)=>{ctx.font=`${13*k}px "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif`;ctx.fillStyle=col||'rgba(200,210,232,.78)';
+const w=ctx.measureText(t).width,m=10*k,lo=align==='center'?x-w/2:align==='right'?x-w:x;const nx=Math.min(Math.max(lo,m),cv.width-m-w);
+ctx.textAlign='left';ctx.fillText(t,nx,y)};
+let seed=20261130;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const field=Array.from({length:460},()=>[rnd(),rnd(),3.4+rnd()*3.2,rnd()*1.6-.2,rnd()]);
+const draw=()=>{
+const W=fig.clientWidth,H=fig.clientHeight,k=Math.min(2,devicePixelRatio||1);if(!W||!H)return;
+cv.width=Math.round(W*k);cv.height=Math.round(H*k);ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+const narrow=W<820;
+const sr=sec.getBoundingClientRect();
+const txt=sec.querySelector('.inner>div').getBoundingClientRect();
+const tTop=txt.top-sr.top-24,tBot=txt.bottom-sr.top+24,tRight=txt.right-sr.left+24;
+const gTop=ground.offsetTop,gh=ground.offsetHeight;
+// 사진 속 망원경 끝(사진 기준 x .659, y .262)이 화면 어디에 놓이는지 계산
+const iw=gimg.naturalWidth||2000,ih=gimg.naturalHeight||1005;
+const sc=Math.max(W/iw,gh/ih),dw=iw*sc,dh=ih*sc,ox=(W-dw)/2,oy=gh-dh;
+const tip=[ox+.659*dw,gTop+oy+.32*dh];
+const heads=gTop+oy+.07*dh;
+// 별자리 상자: 데스크톱은 글 오른쪽 하늘, 모바일은 글 위
+let box;
+if(narrow)box=[W*.06,22,W*.88,Math.max(150,tTop-40)];
+else{const x0=Math.max(tRight,W*.5),top=Math.max(64,H*.07),bot=Math.min(heads-24,tip[1]-70);box=[x0,top,W-x0-W*.05,bot-top]}
+const s=Math.min(box[2]/(bx1-bx0),box[3]/(by1-by0));
+const ox2=box[0]+(box[2]-(bx1-bx0)*s)/2-bx0*s,oy2=box[1]+(box[3]-(by1-by0)*s)/2-by0*s;
+const P={};for(const n of STARS)P[n]=[ox2+RAW[n][0]*s,oy2+RAW[n][1]*s];
+// 배경 별: 글 영역과 지평선 아래는 비운다
+const avoid=(x,y)=>(x<tRight&&y>tTop&&y<tBot)||y>gTop+oy+.42*dh;
+for(const [fx,fy,V,bv] of field){const x=fx*W,y=fy*H;if(avoid(x,y))continue;star(x*k,y*k,V,bv,k*.8)}
+const K=p=>[p[0]*k,p[1]*k];
+ctx.lineWidth=k;ctx.strokeStyle='rgba(170,190,235,.32)';
+for(const [a,b] of LINES)line(K(P[a]),K(P[b]),7*k);
+// 북두칠성 국자 끝 두 별(메라크→두베)을 이어 북극성을 찾는 길
+ctx.strokeStyle='rgba(255,140,120,.38)';
+line(K(P.merak),K(P.polaris),7*k,[3*k,6*k]);
+const big=narrow?1:1.25;
+for(const n of STARS)star(P[n][0]*k,P[n][1]*k,S[n][2],S[n][3],k*big*(n==='polaris'?1.15:1));
+label('북두칠성',(P.alioth[0]-16)*k,(P.alioth[1]+5)*k,k,'right');
+{const cs=['caph','schedar','gcas','ruchbah','segin'].map(n=>P[n]);const cx=(Math.min(...cs.map(p=>p[0]))+Math.max(...cs.map(p=>p[0])))/2,cy=Math.max(...cs.map(p=>p[1]));label('카시오페이아자리',cx*k,(cy+30)*k,k,'center')}
+label('북극성',P.polaris[0]*k,(P.polaris[1]+30)*k,k,'center','rgba(255,196,180,.9)');
+};
+new ResizeObserver(draw).observe(fig);
+gimg.complete?draw():gimg.addEventListener('load',draw);
+document.fonts&&document.fonts.ready.then(draw);
+}
+
+}
+</script>
+<script>
+{
+const ACTS=SITEDATA.acts();
+const NO={};[...ACTS].sort((a,b)=>a.date<b.date?-1:1).forEach((a,i)=>NO[a.date]=String(i+1).padStart(2,'0'));
+const tag=a=>a.kind;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>d.replace(/-/g,'.');
+const range=a=>a.end?fmt(a.date)+'–'+a.end.slice(8):fmt(a.date);
+
+/* about cards */
+const feat=ACTS.filter(a=>a.rank).sort((a,b)=>a.rank-b.rank);
+document.getElementById('cards').innerHTML=feat.map(a=>`<figure class="card rv"><div class="ph"><img src="${esc(a.img)}"${ss(a.img,'(max-width:820px) 92vw, 30vw')} alt="${esc(a.title)} 현장" loading="lazy"></div><figcaption><span class="k">${esc(tag(a))}</span><h3>${esc(a.title)}</h3><p class="m">${esc(a.place)} · ${esc(range(a))}</p><p class="t">${esc(a.text)}</p></figcaption></figure>`).join('');
+
+/* moon phase: age from a reference new moon, evaluated at 21:00 KST (12:00 UTC) */
+const SYN=29.530588853,REF=Date.UTC(2000,0,6,18,14)/864e5;
+const phase=(y,m,d)=>{const t=Date.UTC(y,m,d,12)/864e5-REF;return(((t%SYN)+SYN)%SYN)/SYN};
+const moon=(p,r=10)=>{
+const k=Math.cos(2*Math.PI*p),rx=(Math.abs(k)*r).toFixed(2),wax=p<.5;
+const limb=wax?1:0,term=wax?(k>0?0:1):(k>0?1:0);
+const lit=p<.015||p>.985?'':`<path d="M0 ${-r} A${r} ${r} 0 0 ${limb} 0 ${r} A${rx} ${r} 0 0 ${term} 0 ${-r}Z" fill="#e8ecf6"/>`;
+return `<svg viewBox="${-r-1} ${-r-1} ${2*r+2} ${2*r+2}" aria-hidden="true"><circle r="${r}" fill="#1c2440" stroke="rgba(232,236,246,.35)" stroke-width=".8"/>${lit}</svg>`;
+};
+const sprite=(y,m,d,px)=>{const j=Math.round((Date.UTC(y,m,d)-Date.UTC(2026,8,1))/864e5);if(j<0||j>121)return moon(phase(y,m,d));const c=j%12,r=Math.floor(j/12);return `<i class="mn" style="width:${px}px;height:${px}px;background-size:${px*12}px auto;background-position:-${c*px}px -${r*px}px" aria-hidden="true"></i>`};
+const pname=p=>p<.03||p>.97?'삭':p<.22?'초승달':p<.28?'상현달':p<.47?'차오르는 달':p<.53?'보름달':p<.72?'기우는 달':p<.78?'하현달':'그믐달';
+
+/* calendar */
+const key=(y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+const byDay={};
+for(const a of ACTS){
+const s=new Date(a.date+'T00:00:00'),e=new Date((a.end||a.date)+'T00:00:00');
+for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1)){const k=key(d.getFullYear(),d.getMonth(),d.getDate());(byDay[k]=byDay[k]||[]).push(a)}
+}
+/* 휴식 안내: 활동도 시험도 없는 달에 오른쪽 패널에 뜹니다. 예) '2027-07':{tag:'휴식 기간',title:'여름방학',text:'정기 활동 없음.'} */
+const rest={};
+/* 달력 아래 한 줄 메모. 예) '2027-03':'3월 신입 모집 기간' */
+const notes={};
+/* 시험 기간 데이터는 위쪽 편집용 데이터의 exams 블록에서 고칩니다. 형식이 틀린 항목은 건너뜁니다 */
+const EXAMS=SITEDATA.exams();
+const fogDay={};
+for(const x of EXAMS)for(const [t,[a,b]] of [[1,x.prep],[2,x.exam]])
+for(let d=new Date(a+'T00:00:00'),e=new Date(b+'T00:00:00');d<=e;d.setDate(d.getDate()+1))
+fogDay[key(d.getFullYear(),d.getMonth(),d.getDate())]={x,t,first:t===1&&+d===+new Date(a+'T00:00:00')};
+const md=s=>`${+s.slice(5,7)}.${+s.slice(8)}`;
+/* 달력 범위는 데이터에서 자동으로 정합니다: 가장 이른 기록 달부터 가장 늦은 기록·시험 달까지, 처음 열리는 달은 가장 최근 활동 달 */
+const mIdx=s=>+s.slice(0,4)*12+(+s.slice(5,7)-1),mYM=v=>[Math.floor(v/12),v%12];
+const allM=[...ACTS.flatMap(a=>[a.date,a.end].filter(Boolean)),...EXAMS.flatMap(x=>[x.prep[0],x.exam[1]])].map(mIdx);
+const FIRST=allM.length?mYM(Math.min(...allM)):[2026,8],LAST=allM.length?mYM(Math.max(...allM)):FIRST;
+let [cy,cm]=ACTS.length?mYM(Math.max(...ACTS.map(a=>mIdx(a.date)))):LAST,sel=null;
+const grid=document.getElementById('grid'),detail=document.getElementById('detail');
+const showDetail=(a,k)=>{
+if(!a){const mk=`${cy}-${String(cm+1).padStart(2,'0')}`,r=rest[mk];
+if(r){const n=new Date(cy,cm+1,0).getDate();let fd=1;for(let d=2;d<=n;d++)if(Math.abs(phase(cy,cm,d)-.5)<Math.abs(phase(cy,cm,fd)-.5))fd=d;
+detail.innerHTML=`<div class="ph">${sprite(cy,cm,fd,128)}</div><div class="tx"><span class="k">${esc(r.tag)}</span><h4>${esc(r.title)}</h4><p class="m">${cy}.${String(cm+1).padStart(2,'0')} · 보름달 ${cm+1}.${fd}</p><p class="t">${esc(r.text)}</p></div>`;return}
+detail.innerHTML=`<div class="empty">이 달에는 기록된 활동이 없습니다.</div>`;return}
+const [y,m,d]=k.split('-').map(Number);const p=phase(y,m-1,d);
+const ph=(a.calBy&&a.calBy[k])||a.cal||a.img;
+detail.innerHTML=`<div class="ph">${ph?`<img src="${esc(ph)}"${ss(ph,'(max-width:820px) 92vw, 40vw')} alt="${esc(a.title)} 현장" loading="lazy">`:sprite(y,m-1,d,128)}</div><div class="tx"><span class="k">${esc(tag(a))}</span><h4>${esc(a.title)}</h4><p class="m">${esc(a.place)} · ${esc(range(a))} · 월상 ${pname(p)}</p><p class="t">${esc(a.text)}</p>${a.id?`<a class="go" href="#log-${esc(a.id)}">기록 보기 →</a>`:''}</div>`;
+};
+const showFog=k=>{const {x,t}=fogDay[k],[y,m,d]=k.split('-').map(Number),r=t===1?x.prep:x.exam;
+detail.innerHTML=`<div class="ph fogph f${t}">${sprite(y,m-1,d,128)}<i class="fl l1"></i><i class="fl l2"></i><i class="fl l3"></i><span class="pop"><small>관측 가능성</small><b>${t===1?'20%':'0%'}</b></span></div><div class="tx"><span class="k">관측 예보</span><h4>${esc(x.name)} 전선 ${t===1?'접근':'통과'}</h4><p class="m">${md(r[0])} – ${md(r[1])} · ${t===1?'구름 많음 · 운량 7/10':'흐림 · 운량 10/10'}</p><p class="t">${t===1?'시험을 한 주 앞두고 구름이 몰려왔습니다. 정기 활동은 쉬고, 부원들은 망원경 대신 교재를 들었습니다.':'하늘 대신 시험지를 관측한 주간입니다. '+esc(x.after||'')}</p></div>`;
+};
+const show=k=>k&&byDay[k]?showDetail(byDay[k][0],k):k&&fogDay[k]?showFog(k):showDetail(null);
+const render=()=>{
+document.getElementById('mlabel').textContent=`${cy}년 ${cm+1}월`;
+const start=new Date(cy,cm,1).getDay(),n=new Date(cy,cm+1,0).getDate();
+let h='';for(let i=0;i<start;i++)h+='<div class="day pad"></div>';
+let firstEv=null;
+for(let d=1;d<=n;d++){
+const k=key(cy,cm,d),ev=byDay[k],p=phase(cy,cm,d),fg=fogDay[k];
+const fc=fg?` fog f${fg.t}`:'';
+if(ev){if(!firstEv)firstEv=k;h+=`<button type="button" class="day ev${fc}${sel===k?' on':''}" data-k="${k}"><span class="n">${d}</span><span class="lb">${esc(ev[0].title)}</span><span class="sr">, ${cm+1}월 ${d}일</span>${sprite(cy,cm,d,22)}</button>`}
+else if(fg)h+=`<button type="button" class="day${fc}${sel===k?' on':''}" data-k="${k}"${fg.first?'':` aria-label="${cm+1}월 ${d} 일 ${esc(fg.x.name)} ${fg.t===1?'시험 전 주':'시험 주'}"`} title="${esc(fg.x.name)} · ${fg.t===1?'구름 많음':'흐림'}"><span class="n">${d}</span>${fg.first?`<span class="lb">${esc(fg.x.name)} 전선</span><span class="sr">, ${cm+1}월 ${d}일 ${fg.t===1?'시험 전 주':'시험 주'}</span>`:''}${sprite(cy,cm,d,22)}</button>`;
+else h+=`<div class="day" title="${pname(p)}"><span class="n">${d}</span>${sprite(cy,cm,d,22)}</div>`;
+}
+for(let i=(7-(start+n)%7)%7;i>0;i--)h+='<div class="day pad"></div>';
+grid.innerHTML=h;grid.classList.toggle('foggy',h.includes(' fog '));
+const mk=`${cy}-${String(cm+1).padStart(2,'0')}`;
+const exn=EXAMS.filter(x=>x.exam[0].startsWith(mk)).map(x=>`${x.name} ${md(x.exam[0])}–${md(x.exam[1])}`);
+document.getElementById('mnote').textContent=[notes[mk],...exn,'달 위상: 서울, 21:00 KST 기준'].filter(Boolean).join(' · ');
+document.getElementById('prev').disabled=cy===FIRST[0]&&cm===FIRST[1];
+document.getElementById('next').disabled=cy===LAST[0]&&cm===LAST[1];
+if(!sel||!sel.startsWith(mk)){const ks=Object.keys(byDay).filter(k=>k.startsWith(mk)).sort();sel=ks.length?ks[ks.length-1]:(Object.keys(fogDay).filter(k=>k.startsWith(mk)&&fogDay[k].t===2).sort()[0]||null);if(sel){grid.querySelector(`[data-k="${sel}"]`)?.classList.add('on')}}
+show(sel);
+};
+grid.addEventListener('click',e=>{const b=e.target.closest('.day.ev,.day.fog');if(!b)return;sel=b.dataset.k;grid.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');show(sel)});
+document.getElementById('prev').addEventListener('click',()=>{cm--;if(cm<0){cm=11;cy--}sel=null;render()});
+document.getElementById('next').addEventListener('click',()=>{cm++;if(cm>11){cm=0;cy++}sel=null;render()});
+document.getElementById('calendar').addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft'&&!document.getElementById('prev').disabled)document.getElementById('prev').click();if(e.key==='ArrowRight'&&!document.getElementById('next').disabled)document.getElementById('next').click()});
+render();
+document.getElementById('plist').innerHTML=ACTS.map(a=>`<li>${esc(range(a))} · ${esc(a.title)} (${esc(a.place)})</li>`).join('');
+
+/* orbit lines: 항목들이 천천히 떠다니고 선이 따라 움직입니다. 항목에 마우스를 올리면 선이 줄처럼 튕깁니다.
+   별 위치는 크기가 바뀔 때만 재고(measure), 움직이는 동안에는 띄운 높이만 더해 계산합니다. 넓은 화면에서만 1초에 30번 움직입니다 */
+const ow=document.getElementById('ow'),osvg=document.getElementById('osvg');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+let segs=[],rings=null,narrow=false,vis=false,running=false,lastF=0;
+const nodes=['A','B','C','D'].map(x=>ow.querySelector('.n'+x)),coreBox=ow.querySelector('.core'),coreEl=coreBox.querySelector('.star');
+const FL=[{p:7.2,ph:0,a:7},{p:8.4,ph:1.7,a:6},{p:7.8,ph:3.1,a:7},{p:9.0,ph:4.6,a:6}];
+const lift=new Map(),base=new Map();
+const box=el=>el===coreEl?coreBox:el.closest('.node');
+const ctr=el=>{const R=ow.getBoundingClientRect(),r=el.getBoundingClientRect();return[r.left+r.width/2-R.left,r.top+r.height/2-R.top]};
+const measure=()=>{base.clear();[coreEl,...nodes.map(n=>n.querySelector('.star'))].forEach(el=>{const[x,y]=ctr(el);base.set(el,[x,y-(lift.get(box(el))||0)])})};
+const pos=el=>{const b=base.get(el);if(!b)return ctr(el);return[b[0],b[1]+(lift.get(box(el))||0)]};
+const dOf=s=>{const[x1,y1]=pos(s.a),[x2,y2]=pos(s.b),mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;return`M${x1.toFixed(1)} ${y1.toFixed(1)}Q${(mx+nx*s.amp).toFixed(1)} ${(my+ny*s.amp).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`};
+const el=(t,c)=>{const e=document.createElementNS(NS,t);if(c)e.setAttribute('class',c);return e};
+const floats=()=>!narrow&&!still;
+const drawOrbit=()=>{
+ narrow=getComputedStyle(ow).gridTemplateColumns.split(' ').length<2;
+ if(!floats()){[...nodes,coreBox].forEach(n=>{n.style.translate='';lift.delete(n)})}
+ osvg.textContent='';
+ rings=null;
+ if(!narrow){rings=el('g','orings');[[30,''],[52,'d']].forEach(([r,c])=>{const k=el('circle',c?'or '+c:'or');k.setAttribute('r',r);rings.append(k)});
+  const sat=el('circle','osat');sat.setAttribute('r',2.6);sat.setAttribute('cx',52);rings.append(sat);osvg.append(rings)}
+ const st=n=>n.querySelector('.star');
+ const pairs=narrow?[coreEl,...nodes.map(st)].slice(0,-1).map((x,i,arr)=>({a:x,b:st(nodes[i]),k:nodes[i]})):nodes.map(n=>({a:coreEl,b:st(n),k:n}));
+ segs=pairs.map(p=>{const s={a:p.a,b:p.b,k:p.k,amp:0,base:el('path','ol'),sig:el('path','os')};osvg.append(s.base,s.sig);return s});
+ measure();renderNet();start();
+};
+const renderNet=()=>{segs.forEach(s=>{const d=dOf(s);s.base.setAttribute('d',d);s.sig.setAttribute('d',d)});
+ if(rings){const[cx,cy]=pos(coreEl);rings.setAttribute('transform',`translate(${cx.toFixed(1)} ${cy.toFixed(1)})${still?'':` rotate(${((performance.now()/1000*6)%360).toFixed(2)})`}`)}};
+const loop=now=>{if(!vis||!floats()){running=false;return}
+ requestAnimationFrame(loop);if(now-lastF<32)return;lastF=now;const t=now/1000;
+ nodes.forEach((n,i)=>{const f=FL[i],y=f.a*Math.sin(t*2*Math.PI/f.p+f.ph);lift.set(n,y);n.style.translate=`0 ${y.toFixed(2)}px`});
+ {const y=3*Math.sin(t*2*Math.PI/10);lift.set(coreBox,y);coreBox.style.translate=`0 ${y.toFixed(2)}px`}
+ renderNet()};
+const start=()=>{if(vis&&floats()&&!running){running=true;lastF=0;requestAnimationFrame(loop)}};
+new IntersectionObserver(es=>{const v=es.some(e=>e.isIntersecting);ow.classList.toggle('live',v);vis=v;if(v)start()},{rootMargin:'100px'}).observe(ow);
+const pluck=n=>{if(still)return;const mine=segs.filter(s=>s.k===n);if(!mine.length)return;
+ const t0=performance.now(),A=16*(Math.random()<.5?-1:1);
+ const step=now=>{const t=(now-t0)/1000;mine.forEach(s=>s.amp=A*Math.sin(t*24)*Math.exp(-t*5));if(!running)renderNet();if(t<1)requestAnimationFrame(step);else{mine.forEach(s=>s.amp=0);if(!running)renderNet()}};
+ requestAnimationFrame(step)};
+nodes.forEach(n=>{
+ const on=()=>{segs.forEach(s=>{const hit=s.k===n;s.base.classList.toggle('hot',hit);s.sig.classList.toggle('hot',hit)});ow.classList.add('hov');pluck(n)};
+ const off=()=>{segs.forEach(s=>{s.base.classList.remove('hot');s.sig.classList.remove('hot')});ow.classList.remove('hov')};
+ n.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')on()});n.addEventListener('pointerleave',off);
+ n.addEventListener('click',on);
+});
+const oro=new ResizeObserver(drawOrbit);[ow,coreBox,...nodes].forEach(x=>oro.observe(x));
+addEventListener('load',drawOrbit);
+}
+
+{const nav=document.querySelector('.nav');const f=()=>nav.classList.toggle('solid',scrollY>innerHeight*.5);addEventListener('scroll',f,{passive:true});f();}
+</script>
+
+<script>
+{
+// 숫자 롤링: 통계 줄이 화면에 들어오면 한 번 실행
+const st=document.querySelector('.stats');
+/* 숫자는 활동 기록(cat)과 교류 네트워크 목록에서 자동으로 셉니다. 데이터를 못 읽으면 위 HTML의 숫자를 그대로 씁니다 */
+if(st){const A=SITEDATA.acts();
+ st.querySelectorAll('dd[data-count]').forEach(dd=>{const c=dd.dataset.count,t=dd.firstChild;if(!t||t.nodeType!==3)return;
+  const n=c==='partners'?document.querySelectorAll('#orbit .nA li,#orbit .nB li').length:!A.length?-1:c==='all'?A.length:A.filter(a=>c.split(',').includes(a.cat)).length;
+  if(n>=0)t.textContent=String(n).padStart(2,'0')})}
+if(st){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LOOPS=3;
+[...st.querySelectorAll('dd')].forEach((dd,i)=>{
+  const t=dd.firstChild; if(!t||t.nodeType!==3) return;
+  const val=t.textContent.trim(); const wrap=document.createElement('span'); wrap.className='num';
+  wrap.innerHTML=`<span class="sr">${val}</span>`+[...val].map((ch,j)=>{
+    const d=+ch, strip=Array.from({length:LOOPS*10+d+1},(_,k)=>`<b>${k%10}</b>`).join('');
+    return `<span class="roll" aria-hidden="true"><i data-to="${LOOPS*10+d}" style="--dl:${(i*.14+j*.1).toFixed(2)}s;--dur:${(1.6+j*.35).toFixed(2)}s">${strip}</i></span>`;
+  }).join('');
+  dd.replaceChild(wrap,t);
+});
+const fire=()=>{st.classList.add('go');st.querySelectorAll('.roll i').forEach(el=>{el.style.transform=`translateY(-${el.dataset.to*1.12}em)`});};
+if(reduce){st.querySelectorAll('.roll i').forEach(el=>el.style.transform=`translateY(-${el.dataset.to*1.12}em)`);}
+else if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();requestAnimationFrame(()=>requestAnimationFrame(fire));}},{threshold:.4});
+  io.observe(st);
+} else fire();
+}
+}
+</script>
+<script>
+/* ===== 하위 페이지 라우터: #about, #archive, #log-<id>, #activities, #recruit (#docs는 소개, #calendar·#network는 활동 궤적의 섹션) =====
+   #calendar 같은 일반 앵커는 메인 화면 섹션으로 이동합니다. */
+{
+const R=SITEDATA.acts().slice().sort((a,b)=>a.date<b.date?-1:1);
+const NO={};R.forEach((a,i)=>NO[a.id]=String(i+1).padStart(2,'0'));
+const BY=new Map(R.map(a=>[a.id,a]));
+const CAT={observation:'관측',seminar:'세미나',visit:'천문대 탐방',exchange:'교류',club:'동아리 운영'};
+const CATEN={observation:'OBSERVATION',seminar:'SEMINAR',visit:'OBSERVATORY',exchange:'EXCHANGE',club:'CLUB'};
+const IG='https://www.instagram.com/traumflug_smu/',CAFE='https://cafe.naver.com/traumflug';
+const FRAMED=(()=>{try{return self!==top}catch(e){return true}})();
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>d.replace(/-/g,'.');
+const range=a=>a.end?fmt(a.date)+'–'+a.end.slice(8):fmt(a.date);
+const ext=(href,label,cls='lk')=>`<a class="${cls} ext" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+const years=[...new Set(R.map(a=>a.date.slice(0,4)))].sort().reverse();
+
+const PAGES={about:['ABOUT','동아리 소개'],archive:['OFFICIAL ARCHIVE','공식 아카이브'],activities:['TRAJECTORY','활동 궤적'],recruit:['RECRUITMENT','모집공고']};
+
+
+const head=(page,title,lead,crumbs=[])=>{const [en]=PAGES[page];
+return `<section class="phd"><div class="wrap">
+<nav class="crumb" aria-label="현재 위치"><a href="#top">HOME</a><span aria-hidden="true">/</span>${crumbs.length?crumbs.map(([h,t])=>`<a href="${h}">${esc(t)}</a><span aria-hidden="true">/</span>`).join(''):''}<span>${esc(en)}</span></nav>
+<div><h1 tabindex="-1">${esc(title)}</h1></div>
+${lead?`<p class="lead">${lead}</p>`:''}</div></section>`};
+
+const tile=(group,list,cls='')=>`<div class="pgrid ${cls}">${list.map((p,i)=>`<figure>
+<button type="button" class="pbtn" data-vg="${esc(group)}" data-vi="${i}" aria-label="${esc(p.label)} 크게 보기"><img src="${esc(p.src)}"${ss(p.src,'(max-width:820px) 46vw, 30vw')} alt="${esc(p.label)}" loading="lazy" decoding="async"></button>
+</figure>`).join('')}</div>`;
+const VIEW={};
+const photosOf=a=>(a.photos||[]).map((src,i)=>({src,label:`${a.title} 사진 ${i+1}`,sub:`${range(a)} · ${a.place}`}));
+
+/* 소개 */
+const about=()=>head('about','동아리 소개','')+`
+<section class="pbd light"><div class="wrap">
+<div class="ab">
+<figure><img src="img/g/club-emblem.webp" alt="궤도와 별자리를 그린 Traumflug 엠블럼" loading="lazy"><figcaption>TRAUMFLUG ORBIT EMBLEM</figcaption></figure>
+<div>
+<div class="word"><div><b lang="de">Traum</b><span>꿈</span></div><div><b lang="de">Flug</b><span>비행</span></div></div>
+<p>Traumflug는 독일어로 '꿈의 비행'을 뜻합니다. 밤하늘을 직접 관측하고, 공개된 천문 데이터를 읽고, 각자의 전공과 연결해 탐구합니다.</p>
+<section class="mvb" aria-labelledby="mv-origin"><h2 class="mvh" id="mv-origin" lang="en">Origin</h2>
+<p class="mvl">인류가 다시 달로 향하고, 우리나라도 우주항공청을 세워 우주항공을 국가전략기술로 키우고 있습니다.</p>
+<p>그러나 상명대학교에는 우주를 함께 공부하고 이야기할 자리가 없었습니다. Traumflug는 그 빈자리에서 첫 비행을 시작했습니다.</p>
+</section>
+<section class="mvb" aria-labelledby="mv-mission"><h2 class="mvh" id="mv-mission" lang="en">Mission &amp; Vision</h2>
+<p class="mvl">우주를 직접 보고 탐구할 기회는 전공과 관계없이 모든 상명인에게 열려 있어야 합니다.</p>
+<p>부원이 아니어도 참여할 수 있는 관측회와 천문지도사 초청 강연으로 그 기회를 교내에 넓히겠습니다. 타 대학 천문 동아리, 공공 천문대와 쌓아 온 교류를 이어 가고, 지역사회와 함께하는 천문 교육으로 우리가 본 우주를 더 많은 사람과 나누겠습니다.</p>
+</section>
+</div></div>
+<div class="abf">
+<a class="aff" href="https://www.smu.ac.kr/" target="_blank" rel="noopener"><img src="img/smu-logo-blue.png" alt="상명대학교" width="92" height="78"><span><small>AFFILIATION</small><b>상명대학교 서울캠퍼스</b><span>천문 동아리 · 2026년 9월 창립</span></span><i aria-hidden="true">↗</i></a>
+<div class="btns"><a class="btn solid" href="#recruit">모집공고</a>${ext(IG,'인스타그램','btn')}</div>
+</div>
+
+</div></section><div data-slot="docs"></div>`;
+
+/* 02 공식 아카이브 */
+const rowsHTML=list=>list.length?`<table class="tbl"><caption class="sr">공식 활동 목록</caption>
+<thead><tr><th scope="col">NO</th><th scope="col">DATE</th><th scope="col">ACTIVITY</th><th scope="col">PLACE</th></tr></thead>
+<tbody>${list.map(a=>`<tr><td class="no">${NO[a.id]}</td><td class="dt">${esc(range(a))}</td>
+<th scope="row"><a href="#log-${esc(a.id)}">${esc(a.title)}</a><small>${esc(a.text)}</small></th>
+<td class="pl" data-label="장소">${esc(a.place)}</td></tr>`).join('')}</tbody></table>`
+:`<p class="pempty">해당 연도의 활동이 없습니다.</p>`;
+const gridHTML=list=>list.length?`<ul class="agrid">${list.map(a=>{const src=(a.photos||[])[0]||a.img;return `<li><a href="#log-${esc(a.id)}"><span class="im">${src?`<img src="${esc(src)}"${ss(src,'(max-width:980px) 46vw, 23vw')} alt="" loading="lazy" decoding="async">`:''}</span><span class="tt">${esc(a.title)}</span></a></li>`}).join('')}</ul>`
+:`<p class="pempty">해당 연도의 활동이 없습니다.</p>`;
+const archive=()=>head('archive','공식 아카이브','')+`
+<section class="pbd light"><div class="wrap">
+<div class="tbar"><p id="acount" aria-live="polite"></p><div class="btns"><select class="ysel" id="ayear" aria-label="연도"><option value="">전체 연도</option>${years.map(y=>`<option>${y}</option>`).join('')}</select><div class="sw mini" role="group" aria-label="보기 방식"><button type="button" data-set="av" data-v="list" aria-pressed="${ST.av!=='grid'}">목록</button><button type="button" data-set="av" data-v="grid" aria-pressed="${ST.av==='grid'}">갤러리</button></div><div class="sw mini" role="group" aria-label="정렬"><button type="button" data-set="sort" data-v="asc" aria-pressed="${ST.sort!=='desc'}">오래된 순</button><button type="button" data-set="sort" data-v="desc" aria-pressed="${ST.sort==='desc'}">최신 순</button></div><button class="btn sm" id="aprint" type="button"${FRAMED?' hidden':''}>인쇄</button></div></div>
+<div id="ares"></div>
+
+</div></section>`;
+const initArchive=()=>{
+const ys=document.getElementById('ayear'),res=document.getElementById('ares'),cnt=document.getElementById('acount'),pr=document.getElementById('aprint');
+ys.value=years.includes(ST.ay)?ST.ay:'';
+const apply=()=>{
+let shown=R.filter(a=>!ys.value||a.date.startsWith(ys.value));
+if(ST.sort==='desc')shown=shown.slice().reverse();
+cnt.innerHTML=`RECORDS<b>${String(shown.length).padStart(2,'0')}</b>`;
+res.innerHTML=ST.av==='grid'?gridHTML(shown):rowsHTML(shown);pr.disabled=!shown.length;
+ST.ay=ys.value;
+};
+ys.addEventListener('change',apply);
+pr.addEventListener('click',()=>print());
+apply();
+};
+
+/* 기록 상세 */
+const detail=a=>{const i=R.indexOf(a),prev=R[i-1],next=R[i+1];VIEW[a.id]=photosOf(a);
+return head('archive',a.title,esc(a.text),[['#archive','ARCHIVE']]).replace(`<span>OFFICIAL ARCHIVE</span>`,`<span>NO. ${NO[a.id]}</span>`)+`
+<section class="pbd light"><div class="wrap">
+<dl class="meta"><div><dt>DATE</dt><dd class="n">${esc(range(a))}</dd></div><div><dt>PLACE</dt><dd>${esc(a.place)}</dd></div></dl>
+<div class="rec"><p>${esc(a.details||a.text)}</p></div>
+${(a.photos||[]).length?`<h2 class="st">FIELD PHOTOS</h2>${tile(a.id,VIEW[a.id])}`:''}
+<nav class="pager" aria-label="이전·다음 기록">${prev?`<a href="#log-${prev.id}"><small>← PREV</small><b>${esc(prev.title)}</b></a>`:'<span></span>'}${next?`<a href="#log-${next.id}"><small>NEXT →</small><b>${esc(next.title)}</b></a>`:''}</nav>
+</div></section>`};
+
+/* 03 활동 궤적: 활동 달력 + 교류 네트워크 */
+const ST={year:null,cat:'all',q:'',ay:'',ac:'',sort:'asc',av:'list'};
+const activities=()=>head('activities','활동 궤적','')+`<div data-slot="calendar"></div><div data-slot="orbit"></div>`;
+
+/* 모집 */
+const recruit=()=>head('recruit','Traumflug 2기 부원 모집','')+`
+<section class="pbd light"><div class="wrap"><div class="rc">
+<div>
+<p class="status">OPEN · <span>상시 모집 중</span></p>
+<h2 lang="en">Shoot for the moon.<br>Even if you miss, <span class="ib">you’ll land among the stars.</span></h2>
+<p>전공과 학년 제한 없이 지원할 수 있습니다. 천문학을 처음 접해도 입문 세미나와 관측 실습부터 시작합니다.</p>
+<ol class="steps">
+<li><div><b>지원 방법 확인</b><span>인스타그램 @traumflug_smu</span></div></li>
+<li><div><b>지원</b><span>인스타그램에 안내된 방법으로 지원</span></div></li>
+<li><div><b>첫 정기 모임</b><span>회칙과 회비 안내 후 활동 시작</span></div></li>
+</ol>
+<div class="btns">${ext(IG,'인스타그램에서 지원 방법 확인','btn solid')}${ext(CAFE,'네이버 카페','btn')}</div>
+</div>
+<div class="faq">
+<h2 class="st" style="padding-top:18px">FAQ</h2>
+<details class="fg" open><summary><h3 class="fgt">가입<small aria-hidden="true">6</small><span class="vh">, 질문 6개</span></h3></summary><div class="fa"><div class="fgi">
+<details><summary>언제 지원할 수 있나요?</summary><div class="fa"><p>상시 모집이라 학기 중 언제든 지원할 수 있습니다. 지원 방법은 ${ext(IG,'공식 인스타그램','')}에서 안내합니다.</p></div></details>
+<details><summary>천문학을 몰라도 되나요?</summary><div class="fa"><p>네. 입문 세미나와 관측 실습이 있어 관심 있는 주제부터 참여할 수 있습니다.</p></div></details>
+<details><summary>학기 중간에 들어가도 되나요?</summary><div class="fa"><p>상시 모집이라 학기 중간에 들어오는 부원이 많아 부담 없이 시작할 수 있습니다.</p></div></details>
+<details><summary>휴학생도 가입할 수 있나요?</summary><div class="fa"><p>네. 휴학 중에도 가입해 활동할 수 있습니다.</p></div></details>
+<details><summary>다른 동아리와 같이 해도 되나요?</summary><div class="fa"><p>됩니다. 다른 동아리 활동과 병행할 수 있습니다.</p></div></details>
+<details><summary>가입하면 소식은 어디서 받나요?</summary><div class="fa"><p>가입 후 부원 전용 네이버 카페와 카카오톡 공지방으로 일정과 공지를 받습니다.</p></div></details>
+</div></div></details>
+<details class="fg"><summary><h3 class="fgt">활동<small aria-hidden="true">5</small><span class="vh">, 질문 5개</span></h3></summary><div class="fa"><div class="fgi">
+<details><summary>어떤 활동을 하나요?</summary><div class="fa"><p>옥상과 교외 관측, 천문학 세미나, 공공 천문대 탐방, 타 대학 동아리 교류를 진행합니다. <a href="#activities">활동 궤적 보기</a></p></div></details>
+<details><summary>정기 모임은 언제, 어디서 하나요?</summary><div class="fa"><p>격주 수요일 오후 6시 30분에 교내 강의실에서 모입니다. 시험 기간 2주 전부터는 쉽니다.<br>교외 활동과 날씨에 따라 비정기 활동도 많습니다.</p></div></details>
+<details><summary>매번 참석해야 하나요?</summary><div class="fa"><p>관측을 위한 모임이라 수업처럼 진도를 따라가야 하는 방식이 아닙니다. 출석에 따른 징계도 없으니 시간이 될 때 편하게 오시면 됩니다.</p></div></details>
+<details><summary>날씨가 나쁘면 어떻게 하나요?</summary><div class="fa"><p>흐리거나 비가 오면 실내 세미나로 진행합니다. 일정을 미루게 되면 미리 공지합니다.</p></div></details>
+<details><summary>로켓·드론 활동도 있나요?</summary><div class="fa"><p>소모임으로 진행하고 있습니다. 가입 후 회장에게 문의해 주세요.</p></div></details>
+</div></div></details>
+<details class="fg"><summary><h3 class="fgt">회비<small aria-hidden="true">2</small><span class="vh">, 질문 2개</span></h3></summary><div class="fa"><div class="fgi">
+<details><summary>회비는 얼마인가요?</summary><div class="fa"><p>학기당 35,000원입니다. 기존 부원은 25,000원입니다. 정기 활동 외의 활동은 참여자끼리 따로 정산합니다. <a href="#docs">회비와 재정 기준</a></p></div></details>
+<details><summary>환불되나요?</summary><div class="fa"><p>입부 후 2주 이내에 활동 없이 탈퇴하면 회비의 50%를 환불합니다. 이후에는 환불하지 않습니다.</p></div></details>
+</div></div></details>
+</div>
+</div></div></section>`;
+
+
+const notFound=()=>head('archive','기록을 찾을 수 없습니다','주소가 바뀌었거나 없는 기록입니다.')+`<section class="pbd light"><div class="wrap"><div class="btns"><a class="btn solid" href="#archive">공식 아카이브</a><a class="btn" href="#top">메인으로</a></div></div></section>`;
+
+/* 뷰어 */
+const dlg=document.createElement('dialog');dlg.className='vw';dlg.setAttribute('aria-label','사진 크게 보기');
+dlg.innerHTML=`<figure><img alt=""></figure><div class="vb"><div class="vt"><b></b><span></span></div><span class="vc"></span><button type="button" data-st="-1" aria-label="이전 사진">←</button><button type="button" data-st="1" aria-label="다음 사진">→</button><button type="button" class="x" aria-label="닫기">✕</button></div>`;
+document.body.append(dlg);
+let vl=[],vi=0,opener=null;
+const show=i=>{vi=(i+vl.length)%vl.length;const p=vl[vi];const im=dlg.querySelector('img');im.src=p.src;im.alt=p.label;dlg.querySelector('.vt b').textContent=p.label;dlg.querySelector('.vt span').textContent=p.sub||'';dlg.querySelector('.vc').textContent=`${String(vi+1).padStart(2,'0')} / ${String(vl.length).padStart(2,'0')}`;dlg.querySelectorAll('[data-st]').forEach(b=>b.hidden=vl.length<2)};
+dlg.addEventListener('click',e=>{const s=e.target.closest('[data-st]');if(s)show(vi+ +s.dataset.st);if(e.target===dlg||e.target.closest('.x'))dlg.close()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(vi+(e.key==='ArrowLeft'?-1:1))}});
+dlg.addEventListener('close',()=>{if(opener?.isConnected)opener.focus({preventScroll:true});opener=null});
+
+/* 라우팅 */
+const pages=document.getElementById('pages'),main=document.getElementById('top'),body=document.body,stash=document.getElementById('stash');
+const SLOTS={calendar:document.getElementById('calendar'),orbit:document.getElementById('orbit'),docs:document.getElementById('docs')};
+Object.values(SLOTS).forEach(el=>el&&stash.append(el));
+const park=()=>Object.values(SLOTS).forEach(el=>{if(el&&el.parentNode!==stash){el.hidden=true;stash.append(el)}});
+
+/* 운영진 명단과 연락처 메일은 위쪽 편집용 데이터의 team-data 블록에서 고칩니다 */
+const TEAM=SITEDATA.team(),CONTACT_MAIL=SITEDATA.contact();
+const renderTeam=()=>{const box=document.getElementById('team');if(!box||!TEAM.length)return;
+ const cur=TEAM[TEAM.length-1],past=TEAM.slice(0,-1).reverse(),[u,d]=CONTACT_MAIL.split('@');
+ const stars=cur.members.map((p,i)=>`<button type="button" class="cstar" data-i="${i}" aria-pressed="false" aria-label="${esc(p.role)} ${esc(p.name)}"><span>${esc(p.role)}<b> · ${esc(p.name)}</b></span></button>`).join('');
+ const cells=cur.members.map((p,i)=>`<li data-i="${i}"><span class="r">${esc(p.role)}</span><span class="n">${esc(p.name)}</span><span class="m">${esc(p.major||'')}</span></li>`).join('');
+ const ct=`<p class="orb-ct"><img class="lg" src="img/tf-logo.webp" alt="Traumflug 로고" width="56" height="56" loading="lazy"><span><b>문의</b><a href="${IG}" target="_blank" rel="noopener">인스타그램 <span class="nw">@traumflug_smu</span></a> · <a href="mailto:${esc(CONTACT_MAIL)}"><span class="nw">${esc(u)}</span>@<span class="nw">${esc(d)}</span></a></span></p>`;
+ let table='';if(past.length){const roles=[...new Set(past.flatMap(g=>g.members.map(m=>m.role)))];
+  table=`<details class="past"><summary>역대 운영진</summary><div class="ptw" tabindex="0" role="region" aria-label="역대 운영진 표"><table><thead><tr><th>기수</th>${roles.map(r=>`<th>${esc(r)}</th>`).join('')}</tr></thead><tbody>${past.map(g=>`<tr><td>${esc(g.gen)}</td>${roles.map(r=>`<td>${(n=>n==='공석'||!n?`<span class="vac">${n||'-'}</span>`:esc(n))(g.members.filter(m=>m.role===r).map(m=>m.name).join(', '))}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`}
+ box.innerHTML=`<div class="orb"><div class="crew-sky"><div class="thd"><h3>운영진<span class="gen">${esc(cur.gen)}</span></h3></div><div class="orb-vis"><canvas aria-hidden="true"></canvas><p class="ov-name" aria-hidden="true">Traumflug</p><div class="ov-pick" aria-live="polite"><b></b><strong></strong><em></em><span></span></div>${stars}</div></div><ul class="strip" style="--n:${cur.members.length}">${cells}</ul>${ct}</div>${table}`};
+try{renderTeam()}catch(e){SITEDATA.err('team','운영진을 그리는 중 오류: '+e.message)}
+/* 운영진 궤도: 직책 이름표가 9도 기울어진 타원 위에 얹혀 시계 방향으로 천천히 돈다. ORBIT_PERIOD: 한 바퀴(초).
+   배경 img/team-sky.webp는 동아리에서 직접 찍은 밤하늘 사진(4:3). 캔버스는 밝은 별 몇 개의 반짝임과 궤도선만 그린다.
+   마우스를 올리면 느려지고 별이나 칸에 올리면 멈춘다. 누르면 선택이 고정되어 가운데에 직책·이름·임무가 뜨고, 궤도는 계속 돈다(다시 누르거나 Esc로 해제). */
+(()=>{const root=document.querySelector('#team .orb');if(!root)return;const vis=root.querySelector('.orb-vis');
+const cv=vis.querySelector('canvas'),cx=cv.getContext('2d'),stars=[...vis.querySelectorAll('.cstar')],rows=[...root.querySelectorAll('.strip li')],pick=vis.querySelector('.ov-pick'),cur=TEAM[TEAM.length-1].members,N=stars.length;
+const ORBIT_PERIOD=112,TILT=-9*Math.PI/180,CT=Math.cos(TILT),ST=Math.sin(TILT);
+/* 기기에서 '동작 줄이기'를 켜면 궤도를 멈춘 채로 그림 */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,dpr=1,ox=0,oy=0,rx=0,ry=0,orb=-Math.PI*.62,speed=1,target=1,hover=-1,sel=-1,last=0,on=false,raf=0,T=0,sky0=-1,sky=[];
+const rnd=(a=>()=>(a=(a*16807)%2147483647)/2147483647)(5171);
+function layout(){const b=vis.getBoundingClientRect();W=b.width;H=b.height;if(!W||!H)return;dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+ const flat=W/H>1.6;vis.classList.toggle('names',flat);ox=W/2;oy=H*(flat?.54:.52);rx=flat?Math.min(W*.4,H*.98):Math.min(W*.35,H*.58);ry=rx*(flat?.36:.74);vis.style.setProperty('--cy',(oy/H*100).toFixed(2)+'%');
+ const n=Math.round(W*H/9000);sky=[];for(let k=0;k<n;k++){const hue=rnd();sky.push([rnd()*W,rnd()*H,.6+rnd()*rnd()*1.3,.35+rnd()*.55,rnd()*6.28,.35+rnd()*1.1,hue<.18?'255,226,196':hue<.4?'200,214,255':'255,255,255'])}draw()}
+const pt=a=>{const c=Math.cos(a)*rx,s=Math.sin(a)*ry;return[ox+c*CT-s*ST,oy+c*ST+s*CT]};
+function ell(k,al,dash,lw){cx.beginPath();cx.ellipse(ox,oy,rx*k[0],ry*k[1],TILT,0,Math.PI*2);cx.setLineDash(dash||[]);cx.strokeStyle=`rgba(236,240,255,${al})`;cx.lineWidth=lw||1;cx.stroke();cx.setLineDash([])}
+/* 배경 별의 반짝임은 아주 느려서 1초에 10번만 다시 그리고, 이름표 위치는 매번 옮김 */
+function draw(){if(!W)return;sky0=T;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ for(const[x,y,r,a,ph,sp,c]of sky){const tw=.55+.45*Math.sin(T*sp+ph);cx.globalAlpha=a*tw;cx.fillStyle=`rgb(${c})`;cx.beginPath();cx.arc(x,y,r,0,6.283);cx.fill();if(r>1.35){cx.globalAlpha=a*tw*.18;cx.beginPath();cx.arc(x,y,r*3.2,0,6.283);cx.fill()}}
+ cx.globalAlpha=1;ell([1.108,1.19],.2,[1,6]);ell([1,1],.46,null,.9);ell([.765,.76],.14,null,.8);
+ const gx=rx*1.2;cx.strokeStyle='rgba(236,240,255,.32)';cx.lineWidth=1;cx.beginPath();
+ cx.moveTo(ox-gx-24,oy);cx.lineTo(ox-gx-2,oy);cx.moveTo(ox+gx+2,oy);cx.lineTo(ox+gx+24,oy);
+ cx.moveTo(ox,oy-ry*1.36-9);cx.lineTo(ox,oy-ry*1.36);cx.moveTo(ox,oy+ry*1.36);cx.lineTo(ox,oy+ry*1.36+9);cx.stroke();
+ place()}
+function place(){stars.forEach((s,i)=>{const[x,y]=pt(orb+i*2*Math.PI/N);s.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`})}
+/* 한 바퀴 112초로 아주 느리게 도는 장식이라 1초에 30번만 다시 그림(배터리 절약) */
+function tick(t){raf=0;if(!on)return;if(last&&t-last<32){raf=requestAnimationFrame(tick);return}const dt=last?Math.min(.1,(t-last)/1000):0;last=t;T+=dt;
+ const goal=hover>=0?0:target;speed+=(goal-speed)*Math.min(1,dt*4);orb=(orb+dt*speed*2*Math.PI/ORBIT_PERIOD)%(2*Math.PI);if(T-sky0>=.1)draw();else place();raf=requestAnimationFrame(tick)}
+const run=()=>{if(on&&!raf&&!document.hidden&&!still){last=0;raf=requestAnimationFrame(tick)}};
+function paint(){const i=sel>=0?sel:hover;stars.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-pressed',String(k===sel))});rows.forEach(r=>r.classList.toggle('on',+r.dataset.i===i));
+ vis.classList.toggle('picked',sel>=0);if(sel>=0){const m=cur[sel];pick.querySelector('b').textContent=m.role;pick.querySelector('strong').textContent=m.name;pick.querySelector('em').textContent=m.major||'';const sp=pick.querySelector('span');sp.replaceChildren();const ks=(m.duty||'').split(/\s*·\s*/).filter(Boolean);ks.forEach((k,j)=>{const w=document.createElement('i');if(k.length>12)w.className='long';w.textContent=j<ks.length-1?k+' ·':k;sp.append(w);if(j<ks.length-1)sp.append(' ')})}}
+const choose=i=>{sel=sel===i?-1:i;paint()};
+const bind=(el,i)=>{el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=i;paint()}});el.addEventListener('pointerleave',()=>{hover=-1;paint()});el.addEventListener('click',()=>choose(i))};
+stars.forEach((s,i)=>bind(s,i));rows.forEach(r=>bind(r,+r.dataset.i));
+root.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')target=.3});
+root.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){target=1;hover=-1;paint()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel>=0){sel=-1;paint()}});
+new ResizeObserver(layout).observe(vis);
+new IntersectionObserver(es=>{on=es[0].isIntersecting;run()},{rootMargin:'80px'}).observe(vis);
+document.addEventListener('visibilitychange',run);
+})();
+/* 우주 배경 높이: 역대 운영진을 접은 상태의 조직도 높이로 고정(펼쳐도 사진이 늘어나지 않음) */
+(()=>{const team=document.getElementById('team');if(!team)return;const past=team.querySelector('.past');
+ const fit=()=>{if(past&&past.open)return;const h=team.offsetHeight;if(h)team.style.setProperty('--sky-h',h+'px')};
+ new ResizeObserver(fit).observe(team)})();
+const fill=()=>{pages.querySelectorAll('[data-slot]').forEach(d=>{const el=SLOTS[d.dataset.slot];if(el){el.hidden=false;d.replaceWith(el)}});requestAnimationFrame(()=>{dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'))})};
+const sec=document.getElementById('gnb'),menu=document.getElementById('menu');
+const setMenu=o=>{menu.setAttribute('aria-expanded',String(o));sec.classList.toggle('open',o)};
+menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
+sec.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){setMenu(false);menu.focus()}});
+pages.addEventListener('click',e=>{const b=e.target.closest('[data-vg]');if(!b)return;vl=VIEW[b.dataset.vg]||[];opener=b;show(+b.dataset.vi);dlg.showModal();dlg.querySelector('.x').focus()});
+const TITLE='Traumflug | 상명대학교 천문 동아리';
+const ALIAS={docs:['about','docs'],network:['activities','orbit'],orbit:['activities','orbit'],calendar:['activities','calendar']};
+let wasPage=false,cur='',homeY=0;
+const render=(page,id,anchor,keep)=>{
+let html,t;
+switch(page){
+case'about':html=about();break;
+case'archive':html=archive();break;
+case'log':{const a=BY.get(id);html=a?detail(a):notFound();t=a?a.title:'기록 없음';break}
+case'activities':html=activities();break;
+case'recruit':html=recruit();break;
+}
+if(!wasPage)homeY=scrollY;
+main.hidden=true;pages.hidden=false;document.documentElement.classList.remove('sub');body.classList.add('pg');wasPage=true;
+park();pages.innerHTML=html;fill();
+if(page==='archive')initArchive();
+/* FAQ 묶음 제목 옆 질문 수는 실제 질문 개수로 자동 표시 */
+if(page==='recruit')pages.querySelectorAll('details.fg').forEach(g=>{const n=g.querySelectorAll('.fgi>details').length,sm=g.querySelector('.fgt small'),vh=g.querySelector('.fgt .vh');if(sm)sm.textContent=n;if(vh)vh.textContent=`, 질문 ${n}개`});
+document.title=`${t||PAGES[page][1]} | Traumflug`;
+const navKey=page==='log'?'archive':page;
+sec.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')==='#'+navKey)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+if(keep){const k=pages.querySelector(`[data-set="${keep.set}"][data-v="${keep.v}"]`);if(k){k.focus({preventScroll:true});return}}
+pages.querySelector('h1')?.focus({preventScroll:true});
+const el=anchor&&document.getElementById(anchor);
+if(el)requestAnimationFrame(()=>el.scrollIntoView());else scrollTo(0,0);
+};
+pages.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)return;
+const y=scrollY;ST[b.dataset.set]=b.dataset.v;render(cur.split(':')[0],cur.split(':')[1],null,{set:b.dataset.set,v:b.dataset.v});scrollTo(0,y)});
+const route=()=>{
+let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}
+if(h.startsWith('/')){const [p,id]=h.slice(1).split('?')[0].split('/');h=p==='archive'&&id?'log-'+id:(p||'top');history.replaceState(null,'','#'+h)}
+if(dlg.open)dlg.close();setMenu(false);
+let page=null,id=null,anchor=null;
+if(PAGES[h])page=h;
+else if(ALIAS[h])[page,anchor]=ALIAS[h];
+else if(h.startsWith('log-')){page='log';id=h.slice(4)}
+if(!page){
+const back=wasPage;
+if(wasPage){park();pages.hidden=true;pages.innerHTML='';main.hidden=false;body.classList.remove('pg');wasPage=false;document.title=TITLE;dispatchEvent(new Event('resize'))}
+cur='';sec.querySelectorAll('a').forEach(a=>a.removeAttribute('aria-current'));
+const t=h&&document.getElementById(h);
+/* 주소가 비어 있으면(뒤로 가기로 처음 화면에 돌아온 경우) 떠나기 전 위치로, #top이면 맨 위로 */
+if(back)requestAnimationFrame(()=>{t&&t!==main?t.scrollIntoView():scrollTo(0,h?0:homeY);dispatchEvent(new Event('scroll'))});
+return}
+cur=page+':'+(id||'');
+render(page,id,anchor);
+};
+addEventListener('hashchange',route);
+route();
+}
+
+/* FAQ: 답이 부드럽게 펼쳐지고 접힘 (기기 '동작 줄이기'면 즉시) */
+document.addEventListener('click',e=>{
+const sm=e.target.closest('.faq summary');if(!sm)return;
+const d=sm.parentElement,b=d.querySelector(':scope>.fa');
+if(!b||!b.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+e.preventDefault();
+if(d._a){d._a.cancel();d._a=null}
+if(!d.open||d.classList.contains('closing')){
+d.classList.remove('closing');d.open=true;const h=b.scrollHeight;
+d._a=b.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:340,easing:'cubic-bezier(.2,.7,.2,1)'});
+d._a.onfinish=()=>{d._a=null};
+}else{
+const h=b.offsetHeight;d.classList.add('closing');
+d._a=b.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:260,easing:'cubic-bezier(.4,0,.2,1)'});
+d._a.onfinish=()=>{d.open=false;d.classList.remove('closing');d._a=null};
+}
+});
+</script>
+
+</body>
+</html>
